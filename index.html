@@ -1,1 +1,211 @@
 
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Football AZ</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#101722;
+color:white;
+font-family:Arial,sans-serif;
+padding-bottom:90px;
+}
+header{
+padding:24px 18px;
+background:#192333;
+font-size:25px;
+font-weight:bold;
+color:#e9c46a;
+}
+main{padding:16px}
+.teams{
+display:flex;
+gap:12px;
+margin-bottom:25px;
+}
+.team{
+flex:1;
+background:#202c3c;
+border:1px solid #354359;
+border-radius:18px;
+padding:22px 10px;
+text-align:center;
+cursor:pointer;
+}
+.team.active{border-color:#e9c46a}
+.logo{font-size:44px}
+.card{
+background:#202c3c;
+padding:20px;
+border-radius:16px;
+margin:14px 0;
+}
+h2{font-size:20px}
+p{color:#a9b7ca;line-height:1.6}
+button{
+background:#e9c46a;
+color:#101722;
+border:0;
+padding:13px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#192333;
+display:flex;
+justify-content:space-around;
+padding:15px 3px;
+border-top:1px solid #354359;
+}
+nav button{
+background:none;
+color:white;
+font-size:12px;
+padding:5px;
+}
+nav span{
+display:block;
+font-size:23px;
+margin-bottom:5px;
+}
+a{color:#e9c46a}
+</style>
+</head>
+<body>
+
+<header>⚽ FOOTBALL AZ</header>
+
+<main>
+<div class="teams">
+<div class="team active" id="qarabag"
+onclick="selectTeam('Qarabağ')">
+<div class="logo">🐎</div>
+<h3>Qarabağ FK</h3>
+</div>
+
+<div class="team" id="sabah"
+onclick="selectTeam('Sabah')">
+<div class="logo">🛡️</div>
+<h3>Sabah FK</h3>
+</div>
+</div>
+
+<div id="content"></div>
+</main>
+
+<nav>
+<button onclick="show('home')">
+<span>🏠</span>Ana səhifə
+</button>
+<button onclick="show('games')">
+<span>📅</span>Oyunlar
+</button>
+<button onclick="show('table')">
+<span>🏆</span>Cədvəl
+</button>
+<button onclick="show('news')">
+<span>📰</span>Xəbərlər
+</button>
+</nav>
+
+<script>
+let team=localStorage.getItem('team')||'Qarabağ';
+let page='home';
+
+function selectTeam(name){
+team=name;
+localStorage.setItem('team',name);
+show(page);
+}
+
+function show(type){
+page=type;
+document.getElementById('qarabag')
+.classList.toggle('active',team==='Qarabağ');
+document.getElementById('sabah')
+.classList.toggle('active',team==='Sabah');
+
+let site=team==='Qarabağ'
+?'https://qarabagh.com'
+:'https://sabahfc.az';
+
+let html='';
+
+if(type==='home'){
+html=`
+<h2>${team} FK</h2>
+<div class="card">
+<h3>📅 Növbəti oyun</h3>
+<p>Onlayn məlumat sistemi qoşulacaq.</p>
+<button onclick="show('games')">
+Oyun təqvimi
+</button>
+</div>
+<div class="card">
+<h3>🔴 Canlı nəticələr</h3>
+<p>Canlı nəticə xidməti hələ aktiv deyil.</p>
+</div>
+<div class="card">
+<h3>📰 Klub xəbərləri</h3>
+<a href="${site}" target="_blank">
+Rəsmi klub saytı
+</a>
+</div>`;
+}
+
+if(type==='games'){
+html=`
+<h2>📅 ${team} - Oyunlar</h2>
+<div class="card">
+<h3>Növbəti oyunlar</h3>
+<p>Məlumat bağlantısı gözlənilir.</p>
+</div>
+<div class="card">
+<h3>Keçmiş oyunlar</h3>
+<p>Oyun tarixçəsi API vasitəsilə əlavə olunacaq.</p>
+<a href="https://www.pfl.az" target="_blank">
+Rəsmi oyun təqvimi
+</a>
+</div>`;
+}
+
+if(type==='table'){
+html=`
+<h2>🏆 Turnir cədvəli</h2>
+<div class="card">
+<h3>Azərbaycan Premyer Liqası</h3>
+<p>Avtomatik cədvəl hələ qoşulmayıb.</p>
+<a href="https://www.pfl.az" target="_blank">
+Rəsmi cədvələ bax
+</a>
+</div>`;
+}
+
+if(type==='news'){
+html=`
+<h2>📰 ${team} xəbərləri</h2>
+<div class="card">
+<h3>Rəsmi klub xəbərləri</h3>
+<a href="${site}" target="_blank">
+Xəbərləri oxu
+</a>
+</div>`;
+}
+
+document.getElementById('content').innerHTML=html;
+}
+
+show('home');
+</script>
+</body>
+</html>
+
