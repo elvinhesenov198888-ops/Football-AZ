@@ -5,56 +5,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f1b">
-<title>Football AZ 7.0</title>
+<title>Football AZ 8.0</title>
 <style>
 *{box-sizing:border-box}
-:root{
---gold:#e9c76b;
---muted:#94a5bc;
-}
+:root{--gold:#e9c76b;--muted:#94a5bc}
 body{
 margin:0;
 background:radial-gradient(ellipse at top right,#20334d,transparent 45%),#080f1b;
 color:white;
 font-family:system-ui,Arial,sans-serif;
 min-height:100vh;
-padding-bottom:110px;
+padding-bottom:110px
 }
 header{
 text-align:center;
-padding:30px 15px;
+padding:28px 15px;
 background:linear-gradient(145deg,#1b2d46,#080f1b);
-border-bottom:1px solid #d4af3755;
+border-bottom:1px solid #d4af3755
 }
-h1{
-margin:0;
-font-size:30px;
-letter-spacing:3px;
-color:var(--gold);
-font-weight:900;
-}
-.premium{
-font-size:10px;
-letter-spacing:5px;
-color:var(--gold);
-margin:8px 0 15px;
-}
-.subtitle{
-font-size:11px;
-color:var(--muted);
-}
-.teams{
-display:flex;
-gap:12px;
-padding:20px 16px;
-max-width:800px;
-margin:auto;
-}
-button{
-font-family:inherit;
-cursor:pointer;
--webkit-tap-highlight-color:transparent;
-}
+h1{margin:0;font-size:29px;letter-spacing:3px;color:var(--gold);font-weight:900}
+.premium{font-size:10px;letter-spacing:4px;color:var(--gold);margin:10px 0}
+.subtitle{font-size:11px;color:var(--muted);line-height:1.8}
+.teams{display:flex;gap:12px;padding:20px 16px;max-width:800px;margin:auto}
+button{font-family:inherit;cursor:pointer}
 .teams button{
 flex:1;
 min-height:100px;
@@ -63,400 +36,128 @@ border-radius:22px;
 border:1px solid #ffffff18;
 background:linear-gradient(145deg,#1a2b42,#101a29);
 color:white;
-font-weight:800;
+font-weight:800
 }
 .teams button.active{
 border-color:var(--gold);
 background:linear-gradient(145deg,#3d3420,#1c2533);
-color:var(--gold);
-box-shadow:0 0 20px #d4af3725;
+color:var(--gold)
 }
-.teams img{
-display:block;
-width:48px;
-height:48px;
-object-fit:contain;
-margin:0 auto 10px;
-}
-main{
-max-width:800px;
-margin:auto;
-padding:0 16px;
-}
-h2{
-font-size:19px;
-color:var(--gold);
-margin:24px 0 15px;
-}
-h3{
-font-size:15px;
-color:var(--gold);
-}
+.teams img{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 10px}
+main{max-width:800px;margin:auto;padding:0 16px}
+h2{font-size:19px;color:var(--gold);margin:24px 0 15px}
+h3{font-size:15px;color:var(--gold)}
 .card{
 background:linear-gradient(145deg,#192a41,#101b2b);
 border:1px solid #ffffff15;
 border-radius:24px;
 padding:20px;
 margin-bottom:15px;
-box-shadow:0 8px 25px #00000025;
-animation:appear .3s ease;
+box-shadow:0 8px 25px #00000025
 }
 .club{text-align:center}
-.club img{
-width:100px;
-height:100px;
-object-fit:contain;
-}
-.club h2{
-font-size:25px;
-font-weight:900;
-}
-.match{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-text-align:center;
-}
-.side{
-flex:1;
-min-width:0;
-font-size:12px;
-font-weight:700;
-}
-.side img{
-width:55px;
-height:55px;
-object-fit:contain;
-display:block;
-margin:0 auto 10px;
-}
-.score{
-background:#080f1b;
-border:1px solid #d4af3733;
-padding:12px;
-border-radius:14px;
-font-size:23px;
-font-weight:900;
-color:var(--gold);
-}
-.meta{
-font-size:12px;
-color:var(--muted);
-line-height:1.8;
-text-align:center;
-margin-top:15px;
-}
+.club img{width:100px;height:100px;object-fit:contain}
+.club h2{font-size:25px;font-weight:900}
+.match{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.side{flex:1;min-width:0;font-size:12px;font-weight:700}
+.side img{width:55px;height:55px;object-fit:contain;display:block;margin:0 auto 10px}
+.score{background:#080f1b;border:1px solid #d4af3733;padding:12px;border-radius:14px;font-size:23px;font-weight:900;color:var(--gold)}
+.meta{font-size:12px;color:var(--muted);line-height:1.8;text-align:center;margin-top:15px}
 nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-display:flex;
-background:#0b1423f5;
+position:fixed;bottom:0;left:0;right:0;
+display:flex;background:#0b1423f5;
 backdrop-filter:blur(20px);
 border-top:1px solid #d4af3744;
-padding:10px 4px calc(15px + env(safe-area-inset-bottom));
-z-index:100;
+padding:10px 2px calc(12px + env(safe-area-inset-bottom));
+z-index:100
 }
-nav button{
-flex:1;
-background:none;
-border:0;
-color:var(--muted);
-font-size:9px;
-padding:10px 0;
-border-radius:14px;
-}
-nav button span{
-display:block;
-font-size:21px;
-margin-bottom:6px;
-}
-nav button.active{
-color:var(--gold);
-background:#d4af3718;
-}
-.refresh{
-width:100%;
-border:0;
-padding:16px;
-border-radius:16px;
-background:linear-gradient(135deg,#f1d78d,#b98b36);
-color:#080f1b;
-font-weight:800;
-margin-bottom:15px;
-}
-.quick{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-}
-.quick button{
-background:#142238;
-border:1px solid #ffffff15;
-color:var(--gold);
-border-radius:18px;
-padding:18px 5px;
-font-size:12px;
-}
-.quick span{
-display:block;
-font-size:26px;
-margin-bottom:8px;
-}
-.filters{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-bottom:16px;
-}
-.filters button{
-background:#142238;
-color:white;
-border:1px solid #ffffff20;
-border-radius:14px;
-padding:10px 13px;
-font-size:12px;
-}
-.filters button.active{
-background:var(--gold);
-color:#080f1b;
-font-weight:bold;
-}
-.player-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
+nav button{flex:1;background:none;border:0;color:var(--muted);font-size:9px;padding:10px 0;border-radius:12px}
+nav button span{display:block;font-size:20px;margin-bottom:6px}
+nav button.active{color:var(--gold);background:#d4af3718}
+.refresh{width:100%;border:0;padding:16px;border-radius:16px;background:linear-gradient(135deg,#f1d78d,#b98b36);color:#080f1b;font-weight:800;margin-bottom:15px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick button{background:#142238;border:1px solid #ffffff15;color:var(--gold);border-radius:18px;padding:18px 5px;font-size:12px}
+.quick span{display:block;font-size:26px;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{background:#142238;color:white;border:1px solid #ffffff20;border-radius:14px;padding:10px 13px;font-size:12px}
+.filters button.active{background:var(--gold);color:#080f1b;font-weight:bold}
+.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .player{
-position:relative;
-text-align:center;
+position:relative;text-align:center;
 background:radial-gradient(ellipse at top,#30435d,transparent 75%),#101b2b;
-border:1px solid #ffffff18;
-border-radius:22px;
-padding:14px 8px;
+border:1px solid #ffffff18;border-radius:22px;padding:14px 8px;
+cursor:pointer
 }
-.player-photo{
-height:150px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:60px;
-}
-.player-photo img{
-width:100%;
-height:150px;
-object-fit:contain;
-}
-.number{
-position:absolute;
-top:10px;
-left:10px;
-background:var(--gold);
-color:#080f1b;
-padding:6px 10px;
-border-radius:10px;
-font-weight:bold;
-}
-.player-name{
-font-size:15px;
-font-weight:800;
-margin:12px 0 8px;
-}
-.player-position{
-font-size:11px;
-color:var(--gold);
-}
-.player-info{
-font-size:11px;
-line-height:1.8;
-color:var(--muted);
-margin-top:8px;
-}
-.search{
-width:100%;
-padding:15px;
-background:#142238;
-border:1px solid #ffffff22;
-border-radius:16px;
-color:white;
-font-size:16px;
-margin-bottom:15px;
-}
-.news-card{
-display:block;
-text-decoration:none;
-color:white;
-padding:0;
-overflow:hidden;
-}
-.news-body{
-padding:18px;
-}
-.news-cover{
-height:190px;
-background:radial-gradient(ellipse at center,#344965,#101b2b);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:60px;
-}
-.news-cover img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-.news-cover.logo img{
-width:100px;
-height:100px;
-object-fit:contain;
-}
-.news-title{
-font-size:17px;
-font-weight:750;
-line-height:1.5;
-margin:12px 0;
-}
-.source{
-display:inline-block;
-background:#d4af3720;
-color:var(--gold);
-border-radius:20px;
-padding:6px 12px;
-font-size:11px;
-}
-.news-date{
-color:var(--muted);
-font-size:12px;
-}
-.read{
-color:var(--gold);
-font-size:13px;
-margin-top:12px;
-}
-table{
-width:100%;
-border-collapse:collapse;
-font-size:12px;
-}
-th,td{
-padding:13px 4px;
-text-align:center;
-border-bottom:1px solid #ffffff12;
-}
-th{
-color:var(--gold);
-background:#080f1b;
-}
+.player-photo{height:150px;display:flex;align-items:center;justify-content:center;font-size:60px}
+.player-photo img{width:100%;height:150px;object-fit:contain}
+.number{position:absolute;top:10px;left:10px;background:var(--gold);color:#080f1b;padding:6px 10px;border-radius:10px;font-weight:bold}
+.player-name{font-size:15px;font-weight:800;margin:12px 0 8px}
+.player-position{font-size:11px;color:var(--gold)}
+.player-info{font-size:11px;line-height:1.8;color:var(--muted);margin-top:8px}
+.player-open{font-size:11px;color:var(--gold);margin-top:12px}
+.search{width:100%;padding:15px;background:#142238;border:1px solid #ffffff22;border-radius:16px;color:white;font-size:16px;margin-bottom:15px}
+.news-card{display:block;text-decoration:none;color:white;padding:0;overflow:hidden}
+.news-body{padding:18px}
+.news-cover{height:190px;background:radial-gradient(ellipse at center,#344965,#101b2b);display:flex;align-items:center;justify-content:center;font-size:60px}
+.news-cover img{width:100%;height:100%;object-fit:cover}
+.news-cover.logo img{width:100px;height:100px;object-fit:contain}
+.news-title{font-size:17px;font-weight:750;line-height:1.5;margin:12px 0}
+.source{display:inline-block;background:#d4af3720;color:var(--gold);border-radius:20px;padding:6px 12px;font-size:11px}
+.news-date{color:var(--muted);font-size:12px}
+.read{color:var(--gold);font-size:13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:13px 4px;text-align:center;border-bottom:1px solid #ffffff12}
+th{color:var(--gold);background:#080f1b}
 td:nth-child(2){text-align:left}
-.highlight{
-background:#d4af3720;
-color:var(--gold);
-}
-.live-card{
-background:linear-gradient(145deg,#192a41,#301922);
-border:1px solid #ff405066;
-}
-.live-label{
-color:#ff5364;
-text-align:center;
-font-size:12px;
-font-weight:bold;
-margin-bottom:20px;
-}
-.dot{
-display:inline-block;
-width:9px;
-height:9px;
-border-radius:50%;
-background:#ff4050;
-margin-right:6px;
-animation:pulse 1.5s infinite;
-}
-.live-score{
-color:#52e69a;
-font-size:26px;
-font-weight:900;
-}
-.countdown{
-background:linear-gradient(145deg,#302b20,#142238);
-border:1px solid #d4af3766;
-border-radius:24px;
-padding:20px 12px;
-margin-bottom:16px;
-text-align:center;
-}
-.count-title{
-color:var(--gold);
-font-size:11px;
-letter-spacing:2px;
-font-weight:800;
-margin-bottom:16px;
-}
-.count-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:8px;
-}
-.count-box{
-background:#080f1b;
-border:1px solid #d4af3733;
-border-radius:14px;
-padding:14px 3px;
-}
-.count-value{
-font-size:27px;
-font-weight:900;
-font-variant-numeric:tabular-nums;
-color:var(--gold);
-}
-.count-label{
-font-size:9px;
-color:var(--muted);
-margin-top:5px;
-}
-.matchday{
-color:#52e69a;
-font-size:13px;
-font-weight:800;
-margin-bottom:12px;
-}
+.highlight{background:#d4af3720;color:var(--gold)}
+.live-card{background:linear-gradient(145deg,#192a41,#301922);border:1px solid #ff405066}
+.live-label{color:#ff5364;text-align:center;font-size:12px;font-weight:bold;margin-bottom:20px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4050;margin-right:6px;animation:pulse 1.5s infinite}
+.live-score{color:#52e69a;font-size:26px;font-weight:900}
+.countdown{background:linear-gradient(145deg,#302b20,#142238);border:1px solid #d4af3766;border-radius:24px;padding:20px 12px;margin-bottom:16px;text-align:center}
+.count-title{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:16px}
+.count-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.count-box{background:#080f1b;border:1px solid #d4af3733;border-radius:14px;padding:14px 3px}
+.count-value{font-size:27px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold)}
+.count-label{font-size:9px;color:var(--muted);margin-top:5px}
+.matchday{color:#52e69a;font-size:13px;font-weight:800;margin-bottom:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat-box{background:#0c1728;border:1px solid #ffffff15;border-radius:18px;text-align:center;padding:18px 5px}
+.stat-icon{font-size:23px}
+.stat-value{font-size:27px;font-weight:900;color:var(--gold);margin:8px 0}
+.stat-label{font-size:10px;color:var(--muted)}
+.profile{text-align:center;background:radial-gradient(ellipse at top,#344b66,transparent 75%),#101b2b}
+.profile-photo{height:210px;font-size:90px;display:flex;align-items:center;justify-content:center}
+.profile-photo img{width:100%;height:210px;object-fit:contain}
+.profile h2{font-size:26px;margin-bottom:8px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:15px 5px;border-bottom:1px solid #ffffff15;cursor:pointer}
+.rank-row:last-child{border:0}
+.rank-no{width:25px;color:var(--gold);font-weight:900}
+.rank-name{flex:1;font-size:14px;font-weight:700}
+.rank-name small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.rank-value{font-size:24px;color:var(--gold);font-weight:900}
+.rank-photo{width:42px;height:48px;object-fit:contain}
 a{color:var(--gold)}
-.loading{
-text-align:center;
-padding:30px;
-color:var(--muted);
-}
-@keyframes pulse{
-50%{opacity:.3}
-}
-@keyframes appear{
-from{opacity:0;transform:translateY(6px)}
-to{opacity:1;transform:translateY(0)}
-}
-@media(prefers-reduced-motion:reduce){
-*{animation:none!important}
-}
+.loading{text-align:center;padding:30px;color:var(--muted)}
+@keyframes pulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>⚽ FOOTBALL AZ</h1>
-<div class="premium">MATCH CENTER</div>
-<div class="subtitle">Azərbaycan futbolunun nəbzi • 7.0</div>
+<div class="premium">PLAYER STATISTICS</div>
+<div class="subtitle">Azərbaycan futbolunun nəbzi • 8.0</div>
 <div class="subtitle" id="updated">Yüklənir...</div>
 </header>
 
 <div class="teams">
 <button id="qarabag" class="active" onclick="selectTeam('Qarabağ')">
-<span id="logo-q">⚽</span>
-QARABAĞ FK
+<span id="logo-q">⚽</span>QARABAĞ FK
 </button>
 <button id="sabah" onclick="selectTeam('Sabah')">
-<span id="logo-s">⚽</span>
-SABAH FK
+<span id="logo-s">⚽</span>SABAH FK
 </button>
 </div>
 
@@ -465,45 +166,28 @@ SABAH FK
 </main>
 
 <nav>
-<button id="nav-home" class="active" onclick="show('home')">
-<span>🏠</span>Ana səhifə
-</button>
-<button id="nav-games" onclick="show('games')">
-<span>⚽</span>Oyunlar
-</button>
-<button id="nav-live" onclick="show('live')">
-<span>🔴</span>Canlı
-</button>
-<button id="nav-squad" onclick="show('squad')">
-<span>👥</span>Heyət
-</button>
-<button id="nav-table" onclick="show('table')">
-<span>🏆</span>Cədvəl
-</button>
-<button id="nav-news" onclick="show('news')">
-<span>📰</span>Xəbərlər
-</button>
+<button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Ana səhifə</button>
+<button id="nav-games" onclick="show('games')"><span>⚽</span>Oyunlar</button>
+<button id="nav-live" onclick="show('live')"><span>🔴</span>Canlı</button>
+<button id="nav-squad" onclick="show('squad')"><span>👥</span>Heyət</button>
+<button id="nav-stats" onclick="show('stats')"><span>📊</span>Statistika</button>
+<button id="nav-table" onclick="show('table')"><span>🏆</span>Cədvəl</button>
+<button id="nav-news" onclick="show('news')"><span>📰</span>Xəbərlər</button>
 </nav>
 
 <script>
-let data=null;
-let liveData=null;
-let liveError=false;
-let team="Qarabağ";
-let page="home";
-let newsFilter="Hamısı";
-let squadFilter="Hamısı";
-let playerSearch="";
+let data=null,liveData=null,statsData=null;
+let liveError=false,statsError=false;
+let team="Qarabağ",page="home";
+let newsFilter="Hamısı",squadFilter="Hamısı";
+let playerSearch="",statSort="goals";
+let activeProfile=null,profileBack="squad";
 
-const LIVE_URL="https://raw.githubusercontent.com/elvinhesenov198888-ops/Football-AZ/main/live.json";
+const RAW="https://raw.githubusercontent.com/elvinhesenov198888-ops/Football-AZ/main/";
 
 function esc(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
@@ -520,6 +204,7 @@ return src?`<img src="${esc(src)}" loading="lazy" alt="" onerror="this.style.dis
 }
 
 function formatDate(v){
+if(v==null||v==="")return "";
 let d=new Date(v);
 return Number.isNaN(d.getTime())?"":d.toLocaleString("az-AZ",{timeZone:"Asia/Baku"});
 }
@@ -529,56 +214,56 @@ let info=data?.teams?.[name]?.info?.[0]||{};
 return info.strBadge||info.strTeamBadge||"";
 }
 
+async function getJSON(url){
+let r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});
+if(!r.ok)throw Error("HTTP "+r.status);
+return r.json();
+}
+
 async function load(){
 try{
-let r=await fetch("football.json?t="+Date.now());
-if(!r.ok)throw Error("HTTP "+r.status);
-data=await r.json();
-
-document.getElementById("updated").textContent=
-"Yenilənib: "+formatDate(data.updated);
-
-document.getElementById("logo-q").innerHTML=
-image(clubLogo("Qarabağ"))||"⚽";
-
-document.getElementById("logo-s").innerHTML=
-image(clubLogo("Sabah"))||"⚽";
-
+data=await getJSON("football.json");
+document.getElementById("updated").textContent="Yenilənib: "+formatDate(data.updated);
+document.getElementById("logo-q").innerHTML=image(clubLogo("Qarabağ"))||"⚽";
+document.getElementById("logo-s").innerHTML=image(clubLogo("Sabah"))||"⚽";
 if(page==="squad"&&document.getElementById("player-list")){
 renderPlayers();
-}else{
+}else if(page!=="profile"){
 show(page);
 }
 }catch(e){
 document.getElementById("updated").textContent="Yenilənmə alınmadı";
-if(!data&&page!=="live"){
-document.getElementById("content").innerHTML=
-`<div class="card">Məlumat yüklənmədi.<p>${esc(e.message)}</p><button class="refresh" onclick="load()">Yenidən yoxla</button></div>`;
+if(!data&&!["live","stats","profile"].includes(page)){
+document.getElementById("content").innerHTML='<div class="card">Məlumat yüklənmədi.<br><br><button class="refresh" onclick="load()">Yenidən yoxla</button></div>';
 }
 }
 }
 
 async function loadLive(){
 try{
-let r=await fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"});
-if(!r.ok)throw Error("Live error");
-liveData=await r.json();
+liveData=await getJSON(RAW+"live.json");
 liveError=false;
-}catch(e){
-liveError=true;
+}catch(e){liveError=true}
+if(page==="live"||(page==="home"&&data))show(page);
 }
-if(page==="live"||page==="home"){
-if(data||page==="live")show(page);
-}
+
+async function loadStats(){
+try{
+statsData=await getJSON(RAW+"stats.json");
+statsError=false;
+}catch(e){statsError=true}
+if(page==="stats")show("stats");
+if(page==="profile")renderProfile();
 }
 
 function selectTeam(t){
 team=t;
 playerSearch="";
 squadFilter="Hamısı";
+activeProfile=null;
 document.getElementById("qarabag").classList.toggle("active",t==="Qarabağ");
 document.getElementById("sabah").classList.toggle("active",t==="Sabah");
-show(page);
+show(page==="profile"?"squad":page);
 }
 
 function eventTime(e){
@@ -607,158 +292,82 @@ if(e.idEvent)unique.set(e.idEvent,e);
 });
 let events=[...unique.values()];
 return{
-next:events.filter(e=>
-!finished(e)&&
-!["PST","CANC","POSTPONED","CANCELLED","ABD"].includes(String(e.strStatus||"").toUpperCase())&&
-eventTime(e)>=Date.now()
-).sort((a,b)=>eventTime(a)-eventTime(b)),
+next:events.filter(e=>!finished(e)&&!["PST","CANC","POSTPONED","CANCELLED","ABD"].includes(String(e.strStatus||"").toUpperCase())&&eventTime(e)>=Date.now()).sort((a,b)=>eventTime(a)-eventTime(b)),
 last:events.filter(finished).sort((a,b)=>eventTime(b)-eventTime(a))
 };
 }
 
 function countdownCard(e){
-if(!e)return "";
-
+if(!e||(!e.strTimestamp&&!e.strTime))return "";
 let target=eventTime(e);
 if(!Number.isFinite(target))return "";
-if(!e.strTimestamp&&!e.strTime)return "";
-
-return `
-<div class="countdown" id="countdown" data-target="${target}">
+return `<div class="countdown" id="countdown" data-target="${target}">
 <div class="matchday" id="matchday"></div>
 <div class="count-title">NÖVBƏTİ OYUNA QALAN VAXT</div>
 <div class="count-grid">
-${["GÜN","SAAT","DƏQİQƏ","SANİYƏ"].map((label,i)=>`
-<div class="count-box">
-<div class="count-value" id="count-${i}">00</div>
-<div class="count-label">${label}</div>
-</div>`).join("")}
-</div>
-</div>`;
+${["GÜN","SAAT","DƏQİQƏ","SANİYƏ"].map((label,i)=>`<div class="count-box"><div class="count-value" id="count-${i}">00</div><div class="count-label">${label}</div></div>`).join("")}
+</div></div>`;
 }
 
 function updateCountdown(){
 let box=document.getElementById("countdown");
 if(!box)return;
-
 let target=Number(box.dataset.target);
 let diff=Math.max(0,target-Date.now());
-let seconds=Math.floor(diff/1000);
-
-let values=[
-Math.floor(seconds/86400),
-Math.floor(seconds/3600)%24,
-Math.floor(seconds/60)%60,
-seconds%60
-];
-
+let s=Math.floor(diff/1000);
+let values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
 values.forEach((v,i)=>{
 let el=document.getElementById("count-"+i);
 if(el)el.textContent=String(v).padStart(2,"0");
 });
-
 let today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baku"});
 let matchDate=new Date(target).toLocaleDateString("en-CA",{timeZone:"Asia/Baku"});
 let status=document.getElementById("matchday");
-
-if(status){
-status.textContent=diff===0?
-"Planlaşdırılmış oyun vaxtı çatdı":
-today===matchDate?"🔥 BU GÜN OYUN GÜNÜDÜR":"";
-}
+if(status)status.textContent=diff===0?"Planlaşdırılmış oyun vaxtı çatdı":today===matchDate?"🔥 BU GÜN OYUN GÜNÜDÜR":"";
 }
 
 function matchCard(e){
-return `
-<div class="card">
-<div class="match">
-<div class="side">
-${image(e.strHomeTeamBadge)}
-${esc(e.strHomeTeam)}
-</div>
-<div class="score">
-${hasScore(e)?esc(e.intHomeScore)+" : "+esc(e.intAwayScore):"VS"}
-</div>
-<div class="side">
-${image(e.strAwayTeamBadge)}
-${esc(e.strAwayTeam)}
-</div>
-</div>
-<div class="meta">
-📅 ${esc(formatDate(eventTime(e))||e.dateEvent)}<br>
-${esc(e.strVenue||"")}<br>
-${esc(e.strLeague||"")}
-</div>
-</div>`;
+return `<div class="card"><div class="match">
+<div class="side">${image(e.strHomeTeamBadge)}${esc(e.strHomeTeam)}</div>
+<div class="score">${hasScore(e)?esc(e.intHomeScore)+" : "+esc(e.intAwayScore):"VS"}</div>
+<div class="side">${image(e.strAwayTeamBadge)}${esc(e.strAwayTeam)}</div>
+</div><div class="meta">📅 ${esc(formatDate(eventTime(e))||e.dateEvent)}<br>${esc(e.strVenue||"")}<br>${esc(e.strLeague||"")}</div></div>`;
 }
 
 function eventList(events){
 return events.length?events.map(matchCard).join(""):'<div class="card">Oyun məlumatı mövcud deyil.</div>';
 }
 
-function liveStatus(m){
-let names={
-HT:"Fasilə",
-FT:"Oyun bitdi",
-P:"Penaltilər",
-BT:"Fasilə",
-SUSP:"Dayandırılıb",
-INT:"Fasilə verilib"
-};
-return names[m.status]||(m.minute!=null?m.minute+"-ci dəqiqə":"Canlı oyun");
-}
-
 function liveCard(m){
-return `
-<div class="card live-card">
-<div class="live-label">
-<span class="dot"></span>${esc(liveStatus(m))}
-</div>
-<div class="match">
+let names={HT:"Fasilə",FT:"Oyun bitdi",P:"Penaltilər",BT:"Fasilə",SUSP:"Dayandırılıb",INT:"Fasilə verilib"};
+let status=names[m.status]||(m.minute!=null?m.minute+"-ci dəqiqə":"Canlı oyun");
+return `<div class="card live-card"><div class="live-label"><span class="dot"></span>${esc(status)}</div><div class="match">
 <div class="side">${image(m.homeLogo)}${esc(m.home)}</div>
 <div class="live-score">${esc(m.homeScore??"-")} : ${esc(m.awayScore??"-")}</div>
 <div class="side">${image(m.awayLogo)}${esc(m.away)}</div>
-</div>
-<div class="meta">${esc(m.league)}</div>
-</div>`;
+</div><div class="meta">${esc(m.league)}</div></div>`;
 }
 
 function newsCard(n){
 let url=safeUrl(n.url);
 if(!url)return "";
-
 let picture=safeUrl(n.image);
 let kind=n.image_type;
-
 if(!picture){
-if(n.source==="Qarabağ FK"){
-picture=safeUrl(clubLogo("Qarabağ"));
-}else if(n.source==="Sabah FK"){
-picture=safeUrl(clubLogo("Sabah"));
-}
+if(n.source==="Qarabağ FK")picture=safeUrl(clubLogo("Qarabağ"));
+if(n.source==="Sabah FK")picture=safeUrl(clubLogo("Sabah"));
 kind="logo";
 }
-
-return `
-<a class="card news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
-
+return `<a class="card news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
 <div class="news-cover ${kind==="logo"?"logo":""}">
-${picture?`<img src="${esc(picture)}" loading="lazy" alt="${kind==="logo"?"Klub loqosu":"Xəbər şəkli"}" onerror="this.parentElement.textContent='⚽'">`:"⚽"}
-</div>
-
-<div class="news-body">
-<span class="source">${esc(n.source)}</span>
+${picture?`<img src="${esc(picture)}" loading="lazy" alt="" onerror="this.parentElement.textContent='⚽'">`:"⚽"}
+</div><div class="news-body"><span class="source">${esc(n.source)}</span>
 <div class="news-title">${esc(n.title)}</div>
 <div class="news-date">📅 ${esc(formatDate(n.date))}</div>
-<div class="read">Ətraflı oxu →</div>
-</div>
-</a>`;
+<div class="read">Ətraflı oxu →</div></div></a>`;
 }
 
-function setNewsFilter(f){
-newsFilter=f;
-show("news");
-}
+function setNewsFilter(f){newsFilter=f;show("news")}
 
 function position(p){
 let s=String(p.strPosition||"").toLowerCase();
@@ -779,91 +388,218 @@ if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDat
 return age>0&&age<100?age:"";
 }
 
+function squad(){
+return data?.teams?.[team]?.players||[];
+}
+
+function statistics(){
+return statsData?.teams?.[team]?.players||[];
+}
+
+function normalize(v){
+return String(v||"").toLowerCase()
+.replace(/ə/g,"e").replace(/ı/g,"i")
+.replace(/ł/g,"l")
+.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]/g,"");
+}
+
+function findStats(p){
+let name=normalize(p.strPlayer);
+if(!name)return null;
+let matches=statistics().filter(s=>normalize(s.name)===name);
+return matches.length===1?matches[0]:null;
+}
+
+function findSquad(s){
+let name=normalize(s.name);
+if(!name)return null;
+let matches=squad().filter(p=>normalize(p.strPlayer)===name);
+return matches.length===1?matches[0]:null;
+}
+
+function playerPhoto(p){
+return safeUrl(p?.strCutout)||safeUrl(p?.strThumb)||safeUrl(p?.strRender);
+}
+
+function value(v){
+return v==null||v===""?"—":v;
+}
+
 function playerCard(p){
-let photo=safeUrl(p.strCutout)||safeUrl(p.strThumb)||safeUrl(p.strRender);
+let photo=playerPhoto(p);
 let age=playerAge(p.dateBorn);
-return `
-<div class="player">
+let s=findStats(p);
+let index=squad().indexOf(p);
+return `<div class="player" role="button" tabindex="0" onclick="openProfile('squad',${index})" onkeydown="if(event.key==='Enter')this.click()">
 ${p.strNumber?`<div class="number">${esc(p.strNumber)}</div>`:""}
-<div class="player-photo">
-${photo?`<img src="${esc(photo)}" loading="lazy" alt="" onerror="this.parentElement.textContent='👤'">`:"👤"}
-</div>
+<div class="player-photo">${photo?`<img src="${esc(photo)}" loading="lazy" alt="" onerror="this.parentElement.textContent='👤'">`:"👤"}</div>
 <div class="player-name">${esc(p.strPlayer||"Futbolçu")}</div>
 <div class="player-position">${esc(p.strPosition||"")}</div>
-<div class="player-info">
-${esc(p.strNationality||"")}
-${age?`<br>${age} yaş`:""}
-${p.strHeight?`<br>${esc(p.strHeight)}`:""}
-</div>
-</div>`;
+<div class="player-info">${esc(p.strNationality||"")}${age?`<br>${age} yaş`:""}
+${s?`<br>⚽ ${esc(value(s.goals))} · 🎯 ${esc(value(s.assists))}`:""}
+</div><div class="player-open">Profilə bax →</div></div>`;
 }
 
 const groups=["Qapıçılar","Müdafiəçilər","Yarımmüdafiəçilər","Hücumçular","Digər"];
 
-function setSquadFilter(f){
-squadFilter=f;
-show("squad");
-}
-
-function searchPlayers(v){
-playerSearch=v;
-renderPlayers();
-}
+function setSquadFilter(f){squadFilter=f;show("squad")}
+function searchPlayers(v){playerSearch=v;renderPlayers()}
 
 function renderPlayers(){
 let target=document.getElementById("player-list");
 if(!target)return;
-
-let players=data?.teams?.[team]?.players||[];
-
-let filtered=players.filter(p=>
-String(p.strPlayer||"").toLowerCase().includes(playerSearch.toLowerCase())
-);
-
-if(squadFilter!=="Hamısı"){
-filtered=filtered.filter(p=>position(p)===squadFilter);
-}
-
+let filtered=squad().filter(p=>String(p.strPlayer||"").toLowerCase().includes(playerSearch.toLowerCase()));
+if(squadFilter!=="Hamısı")filtered=filtered.filter(p=>position(p)===squadFilter);
 let html="";
 groups.forEach(g=>{
 let list=filtered.filter(p=>position(p)===g);
-if(list.length){
-html+=`<h3>${g} (${list.length})</h3><div class="player-grid">${list.map(playerCard).join("")}</div>`;
+if(list.length)html+=`<h3>${g} (${list.length})</h3><div class="player-grid">${list.map(playerCard).join("")}</div>`;
+});
+target.innerHTML=html||'<div class="card">Futbolçu tapılmadı.</div>';
 }
+
+function statBox(icon,label,v){
+return `<div class="stat-box"><div class="stat-icon">${icon}</div><div class="stat-value">${esc(value(v))}</div><div class="stat-label">${label}</div></div>`;
+}
+
+function openProfile(type,index){
+let item=type==="stats"?statistics()[index]:squad()[index];
+if(!item)return;
+profileBack=type;
+activeProfile={type,item};
+page="profile";
+renderProfile();
+window.scrollTo(0,0);
+}
+
+function renderProfile(){
+if(!activeProfile)return;
+let {type,item}=activeProfile;
+let p=type==="squad"?item:findSquad(item);
+let s=type==="stats"?item:findStats(item);
+let photo=playerPhoto(p);
+let name=s?.name||p?.strPlayer||"Futbolçu";
+let age=s?.age??playerAge(p?.dateBorn);
+let number=s?.number??p?.strNumber;
+let season=statsData?.season;
+let content=document.getElementById("content");
+
+content.innerHTML=`
+<button class="refresh" onclick="show(profileBack)">← Geri qayıt</button>
+<div class="card profile">
+<div class="profile-photo">
+${photo?`<img src="${esc(photo)}" alt="" onerror="this.parentElement.textContent='👤'">`:"👤"}
+</div>
+<h2>${esc(name)}</h2>
+<span class="source">${esc(team)} FK ${number!=null?"• №"+esc(number):""}</span>
+<div class="meta">${esc(s?.position||p?.strPosition||"")}<br>${esc(s?.nationality||p?.strNationality||"")} ${age?"• "+esc(age)+" yaş":""}</div>
+</div>
+<h2>📊 Futbolçu statistikası</h2>
+${s?`<div class="stat-grid">
+${statBox("⚽","Qollar",s.goals)}
+${statBox("🎯","Assistlər",s.assists)}
+${statBox("👟","Oyunlar",s.appearances)}
+${statBox("⏱️","Dəqiqələr",s.minutes)}
+${statBox("⭐","Reytinq",s.rating)}
+${statBox("🎂","Yaş",age)}
+${statBox("🟨","Sarı kart",s.yellow)}
+${statBox("🟥","Qırmızı kart",s.red)}
+</div>`:'<div class="card">Bu futbolçu üçün uyğun statistika tapılmadı.</div>'}
+<div class="card meta">
+${season?esc(season)+"–"+esc(Number(season)+1)+" mövsümü<br>":""}
+Mənbə: GioScore<br>
+Turnir əhatəsi mənbədən asılıdır.<br>
+— işarəsi məlumatın mövcud olmadığını göstərir.
+${statsData?.teams?.[team]?.stale?"<br>Son saxlanılmış məlumat göstərilir.":""}
+</div>`;
+}
+
+const statLabels={
+goals:"⚽ Bombardirlər",
+assists:"🎯 Assistlər",
+rating:"⭐ Reytinq",
+appearances:"👟 Oyun sayı",
+minutes:"⏱️ Dəqiqələr"
+};
+
+function setStatSort(key){
+statSort=key;
+show("stats");
+}
+
+function rankRows(players,key){
+return players.map((s,i)=>{
+let p=findSquad(s);
+let photo=playerPhoto(p);
+let index=statistics().indexOf(s);
+return `<div class="rank-row" role="button" tabindex="0" onclick="openProfile('stats',${index})" onkeydown="if(event.key==='Enter')this.click()">
+<div class="rank-no">${i+1}</div>
+${photo?`<img class="rank-photo" src="${esc(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:"👤"}
+<div class="rank-name">${esc(s.name)}<small>${esc(s.position||"")} ${s.number!=null?"• №"+esc(s.number):""}</small></div>
+<div class="rank-value">${esc(value(s[key]))}</div>
+</div>`;
+}).join("");
+}
+
+function renderStats(){
+let info=statsData?.teams?.[team];
+let players=statistics();
+let ranked=players.filter(p=>p[statSort]!=null&&p[statSort]!==""&&Number.isFinite(Number(p[statSort]))).sort((a,b)=>Number(b[statSort])-Number(a[statSort]));
+let html=`<h2>📊 ${esc(team)} FK — Statistika</h2>
+<div class="card club">
+${image(clubLogo(team))}
+<h2>${players.length} futbolçu</h2>
+<div class="meta">Mənbə: GioScore<br>${esc(formatDate(info?.updated||statsData?.updated))}</div>
+</div>
+<button class="refresh" onclick="loadStats()">↻ Statistikaları yenilə</button>
+<div class="filters">`;
+
+Object.keys(statLabels).forEach(key=>{
+html+=`<button class="${statSort===key?"active":""}" onclick="setStatSort('${key}')">${statLabels[key]}</button>`;
 });
 
-target.innerHTML=html||'<div class="card">Futbolçu tapılmadı.</div>';
+html+="</div>";
+
+if(statsError||info?.stale){
+html+='<div class="card">Yenilənmə problemi var. Mövcud məlumatlar göstərilir.</div>';
+}
+
+html+=`<h2>${statLabels[statSort]}</h2>`;
+html+=ranked.length?`<div class="card">${rankRows(ranked,statSort)}</div>`:'<div class="card">Bu göstərici üzrə məlumat mövcud deyil.</div>';
+
+html+='<div class="card meta">Futbolçunun üzərinə basaraq fərdi profilini aç.<br>Turnir əhatəsi mənbədən asılıdır.</div>';
+
+return html;
 }
 
 function show(type){
 page=type;
-
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 document.getElementById("nav-"+type)?.classList.add("active");
-
 let content=document.getElementById("content");
 let html="";
 
+if(type==="stats"){
+content.innerHTML=renderStats();
+return;
+}
+
+if(type==="profile"){
+renderProfile();
+return;
+}
+
 if(type==="live"){
 let matches=liveData?.matches||[];
-
-html=`
-<h2>🔴 Canlı nəticələr</h2>
+html=`<h2>🔴 Canlı nəticələr</h2>
 <button class="refresh" onclick="loadLive()">↻ Nəticələri yenilə</button>
 <div class="meta">${liveData?"Son yoxlama: "+esc(formatDate(liveData.updated)):""}</div><br>`;
-
-if(liveError){
-html+='<div class="card">Canlı məlumatı yeniləmək mümkün olmadı.</div>';
-}
-
+if(liveError)html+='<div class="card">Canlı məlumatı yeniləmək mümkün olmadı.</div>';
 if(liveData){
 html+=matches.length?matches.map(liveCard).join(""):'<div class="card club"><h2>⚽</h2>Son yoxlamada canlı oyun tapılmadı.</div>';
-}else if(!liveError){
-html+='<div class="card">Yüklənir...</div>';
-}
-
-html+='<div class="card meta">Mənbə: API-Football<br>Planlaşdırılmış yenilənmə: 15 dəqiqə</div>';
-
+}else if(!liveError){html+='<div class="card">Yüklənir...</div>'}
+html+='<div class="card meta">Mənbə: API-Football<br>Planlaşdırılmış yenilənmə: 30 dəqiqə</div>';
 content.innerHTML=html;
 return;
 }
@@ -878,56 +614,44 @@ let {next,last}=splitEvents(t);
 
 if(type==="home"){
 let info=t.info?.[0]||{};
-
-html=`
-<div class="card club">
-${image(clubLogo(team))}
-<h2>${esc(team)} FK</h2>
-<div class="meta">${esc(info.strStadium||"")}</div>
-</div>`;
+html=`<div class="card club">${image(clubLogo(team))}<h2>${esc(team)} FK</h2><div class="meta">${esc(info.strStadium||"")}</div></div>`;
 
 let matches=liveData?.matches||[];
+if(matches.length)html+="<h2>🔴 Canlı oyunlar</h2>"+matches.map(liveCard).join("");
 
-if(matches.length){
-html+="<h2>🔴 Canlı oyunlar</h2>"+matches.map(liveCard).join("");
-}
-
-html+=`
-<h2>📅 Növbəti qarşılaşma</h2>
+html+=`<h2>📅 Növbəti qarşılaşma</h2>
 ${eventList(next.slice(0,1))}
 ${countdownCard(next[0])}
-
 <div class="quick">
 <button onclick="show('live')"><span>🔴</span>Canlı</button>
-<button onclick="show('table')"><span>🏆</span>Cədvəl</button>
+<button onclick="show('stats')"><span>📊</span>Statistika</button>
 <button onclick="show('squad')"><span>👥</span>Heyət</button>
 </div>
+<h2>⚽ Son nəticə</h2>${eventList(last.slice(0,1))}`;
 
-<h2>⚽ Son nəticə</h2>
-${eventList(last.slice(0,1))}
+let leaders=statistics().filter(p=>p.goals!=null&&p.goals!==""&&Number.isFinite(Number(p.goals))).sort((a,b)=>Number(b.goals)-Number(a.goals)).slice(0,3);
 
-<h2>📰 Son xəbərlər</h2>
-${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}`;
+if(leaders.length){
+html+=`<h2>🔥 Bombardirlər</h2><div class="card">${rankRows(leaders,"goals")}</div><button class="refresh" onclick="show('stats')">Bütün statistikalar →</button>`;
+}
+
+html+=`<h2>📰 Son xəbərlər</h2>${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}`;
 }
 
 if(type==="games"){
-html="<h2>📅 Növbəti oyunlar</h2>";
-html+=countdownCard(next[0]);
-html+=eventList(next);
+html="<h2>📅 Növbəti oyunlar</h2>"+countdownCard(next[0])+eventList(next);
 html+="<h2>⚽ Keçmiş oyunlar</h2>"+eventList(last);
 }
 
 if(type==="squad"){
-html=`
-<h2>👥 ${esc(team)} FK — Heyət</h2>
-<div class="card">Futbolçu sayı: <b>${(t.players||[]).length}</b></div>
+html=`<h2>👥 ${esc(team)} FK — Heyət</h2>
+<div class="card">Futbolçu sayı: <b>${squad().length}</b></div>
 <input class="search" placeholder="🔍 Futbolçu axtar..." value="${esc(playerSearch)}" oninput="searchPlayers(this.value)">
 <div class="filters">`;
 
 ["Hamısı",...groups].forEach(f=>{
 html+=`<button class="${squadFilter===f?"active":""}" onclick="setSquadFilter('${f}')">${f}</button>`;
 });
-
 html+='</div><div id="player-list"></div>';
 content.innerHTML=html;
 renderPlayers();
@@ -937,25 +661,17 @@ return;
 if(type==="table"){
 let rows=data.standings||[];
 html="<h2>🏆 Premyer Liqa</h2>";
-
 if(!rows.length){
 html+='<div class="card">Cədvəl mövcud deyil. <a href="https://pfl.az">Rəsmi cədvəl</a></div>';
 }else{
-html+=`<div class="card" style="padding:8px"><table>
-<tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>H</th><th>M</th><th>Xal</th></tr>`;
-
+html+=`<div class="card" style="padding:8px"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>H</th><th>M</th><th>Xal</th></tr>`;
 rows.forEach((r,i)=>{
 let name=r.strTeam||"";
-html+=`
-<tr class="${/qaraba|karaba|sabah/i.test(name)?"highlight":""}">
-<td>${esc(r.intRank||i+1)}</td>
-<td>${esc(name)}</td>
-<td>${esc(r.intPlayed??"-")}</td>
-<td>${esc(r.intWin??"-")}</td>
-<td>${esc(r.intDraw??"-")}</td>
-<td>${esc(r.intLoss??"-")}</td>
-<td><b>${esc(r.intPoints??"-")}</b></td>
-</tr>`;
+html+=`<tr class="${/qaraba|karaba|sabah/i.test(name)?"highlight":""}">
+<td>${esc(r.intRank||i+1)}</td><td>${esc(name)}</td>
+<td>${esc(r.intPlayed??"-")}</td><td>${esc(r.intWin??"-")}</td>
+<td>${esc(r.intDraw??"-")}</td><td>${esc(r.intLoss??"-")}</td>
+<td><b>${esc(r.intPoints??"-")}</b></td></tr>`;
 });
 html+="</table></div>";
 }
@@ -963,29 +679,18 @@ html+="</table></div>";
 
 if(type==="news"){
 html='<h2>📰 Futbol xəbərləri</h2><div class="filters">';
-
 ["Hamısı","Qarabağ FK","Sabah FK","PFL","Azərbaycan futbolu"].forEach(f=>{
 html+=`<button class="${newsFilter===f?"active":""}" onclick="setNewsFilter('${f}')">${f}</button>`;
 });
-
 html+="</div>";
-
 let news=(data.news||[]).slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-
-if(newsFilter!=="Hamısı"){
-news=news.filter(n=>n.source===newsFilter);
-}
-
+if(newsFilter!=="Hamısı")news=news.filter(n=>n.source===newsFilter);
 html+=news.length?news.map(newsCard).join(""):'<div class="card">Xəbər mövcud deyil.</div>';
-
-html+=`
-<div class="card">
-<h2>Rəsmi mənbələr</h2>
+html+=`<div class="card"><h2>Rəsmi mənbələr</h2>
 <p><a href="https://qarabagh.com">Qarabağ FK</a></p>
 <p><a href="https://sabahfc.az">Sabah FK</a></p>
 <p><a href="https://pfl.az">Peşəkar Futbol Liqası</a></p>
-<p><a href="https://football.az">Azərbaycan futbolu</a></p>
-</div>`;
+<p><a href="https://football.az">Azərbaycan futbolu</a></p></div>`;
 }
 
 content.innerHTML=html;
@@ -994,11 +699,15 @@ updateCountdown();
 
 load();
 loadLive();
+loadStats().then(()=>{
+if(page==="home"&&data)show("home");
+if(page==="squad")renderPlayers();
+});
 
 setInterval(load,300000);
 setInterval(loadLive,60000);
+setInterval(loadStats,300000);
 setInterval(updateCountdown,1000);
 </script>
-
 </body>
 </html>
