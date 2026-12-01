@@ -1,0 +1,108 @@
+
+name: Football AZ Live
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5,20,35,50 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download live scores
+        env:
+          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+
+          key = os.environ.get("API_KEY")
+
+          if not key:
+              raise RuntimeError("API key missing")
+
+          url = "https://v3.football.api-sports.io/fixtures?live=all"
+
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "x-apisports-key": key
+              }
+          )
+
+          with urllib.request.urlopen(req, timeout=30) as r:
+              result = json.load(r)
+
+          if result.get("errors"):
+              raise RuntimeError(str(result["errors"]))
+
+          data = {
+              "updated": datetime.now(timezone.utc).isoformat(),
+              "matches": []
+          }
+
+          for item in result.get("response", []):
+              league = item.get("league", {})
+              teams = item.get("teams", {})
+              fixture = item.get("fixture", {})
+              goals = item.get("goals", {})
+
+              home = teams.get("home", {})
+              away = teams.get("away", {})
+
+              names = (
+                  home.get("name", "") + " " +
+                  away.get("name", "")
+              ).lower()
+
+              if league.get("country") != "Azerbaijan":
+                  if not any(x in names for x in [
+                      "qarabag", "karabakh", "sabah"
+                  ]):
+                      continue
+
+              status = fixture.get("status", {})
+
+              data["matches"].append({
+                  "id": fixture.get("id"),
+                  "league": league.get("name"),
+                  "home": home.get("name"),
+                  "away": away.get("name"),
+                  "homeLogo": home.get("logo"),
+                  "awayLogo": away.get("logo"),
+                  "homeScore": goals.get("home"),
+                  "awayScore": goals.get("away"),
+                  "minute": status.get("elapsed"),
+                  "status": status.get("short")
+              })
+
+          with open("live.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False)
+
+          print("Live matches:", len(data["matches"]))
+          print("Live data saved")
+          PY
+
+      - name: Save live data
+        run: |
+          git config user.name "Football AZ Bot"
+          git config user.email "actions@github.com"
+          git add live.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update live scores"
+            git push
+          fi
