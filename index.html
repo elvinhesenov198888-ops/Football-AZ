@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091321">
-<title>Football AZ</title>
+<title>Football AZ 4.0</title>
 
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
 background:#091321;
-color:#fff;
+color:white;
 font-family:Arial,sans-serif;
-padding-bottom:95px
+padding-bottom:100px
 }
 header{
 padding:24px 16px;
@@ -24,12 +24,12 @@ border-bottom:1px solid #d4af37
 }
 h1{color:#e5c45d;margin:0;font-size:30px}
 h2{font-size:21px;color:#e5c45d}
-.subtitle{color:#98a8bd;font-size:12px;margin-top:8px}
-.teams{
-display:flex;
-gap:12px;
-padding:16px
+.subtitle{
+color:#98a8bd;
+font-size:12px;
+margin-top:8px
 }
+.teams{display:flex;gap:12px;padding:16px}
 .teams button{
 flex:1;
 padding:16px;
@@ -37,8 +37,7 @@ border:1px solid #304158;
 border-radius:16px;
 background:#152338;
 color:white;
-font-weight:bold;
-font-size:16px
+font-weight:bold
 }
 .teams button.active{
 background:#d4af37;
@@ -52,10 +51,7 @@ border-radius:18px;
 padding:18px;
 margin-bottom:14px
 }
-.club{
-text-align:center;
-padding:22px
-}
+.club{text-align:center;padding:22px}
 .club img{
 width:90px;
 height:90px;
@@ -77,7 +73,7 @@ display:block;
 margin:0 auto 10px
 }
 .score{
-font-size:22px;
+font-size:24px;
 font-weight:bold;
 color:#e5c45d
 }
@@ -104,7 +100,7 @@ flex:1;
 background:none;
 border:0;
 color:#91a2b8;
-font-size:11px
+font-size:10px
 }
 nav button span{
 display:block;
@@ -147,10 +143,7 @@ padding:6px 10px;
 border-radius:8px;
 font-size:11px
 }
-.news-date{
-color:#98a8bd;
-font-size:12px
-}
+.news-date{color:#98a8bd;font-size:12px}
 .read{
 color:#e5c45d;
 font-size:13px;
@@ -173,8 +166,50 @@ padding:10px 14px
 background:#d4af37;
 color:#091321
 }
+.live-card{
+border:1px solid #dc3545;
+background:linear-gradient(135deg,#142237,#291923)
+}
+.live-label{
+color:#ff5364;
+font-size:12px;
+font-weight:bold;
+text-align:center;
+margin-bottom:20px
+}
+.dot{
+display:inline-block;
+width:9px;
+height:9px;
+background:#ff4050;
+border-radius:50%;
+margin-right:6px;
+animation:pulse 1.5s infinite
+}
+@keyframes pulse{
+50%{opacity:.25}
+}
+.live-score{
+color:#52e69a;
+font-size:30px;
+font-weight:bold
+}
+.refresh{
+width:100%;
+background:#d4af37;
+color:#091321;
+padding:14px;
+border:0;
+border-radius:12px;
+font-weight:bold;
+margin-bottom:16px
+}
 a{color:#e5c45d}
-.loading{text-align:center;padding:30px;color:#a5b3c6}
+.loading{
+text-align:center;
+padding:30px;
+color:#a5b3c6
+}
 </style>
 </head>
 
@@ -182,13 +217,16 @@ a{color:#e5c45d}
 
 <header>
 <h1>⚽ FOOTBALL AZ</h1>
-<div class="subtitle">Azərbaycan futbolunun nəbzi</div>
-<div class="subtitle" id="updated">Məlumat yüklənir...</div>
+<div class="subtitle">Azərbaycan futbolunun nəbzi • 4.0</div>
+<div class="subtitle" id="updated">Yüklənir...</div>
 </header>
 
 <div class="teams">
-<button id="qarabag" class="active" onclick="selectTeam('Qarabağ')">QARABAĞ FK</button>
-<button id="sabah" onclick="selectTeam('Sabah')">SABAH FK</button>
+<button id="qarabag" class="active"
+onclick="selectTeam('Qarabağ')">QARABAĞ FK</button>
+
+<button id="sabah"
+onclick="selectTeam('Sabah')">SABAH FK</button>
 </div>
 
 <main id="content">
@@ -199,22 +237,35 @@ a{color:#e5c45d}
 <button id="nav-home" class="active" onclick="show('home')">
 <span>🏠</span>Ana səhifə
 </button>
+
 <button id="nav-games" onclick="show('games')">
 <span>⚽</span>Oyunlar
 </button>
+
+<button id="nav-live" onclick="show('live')">
+<span>🔴</span>Canlı
+</button>
+
 <button id="nav-table" onclick="show('table')">
 <span>🏆</span>Cədvəl
 </button>
+
 <button id="nav-news" onclick="show('news')">
 <span>📰</span>Xəbərlər
 </button>
 </nav>
 
 <script>
+
 let data=null;
+let liveData=null;
+let liveError=false;
 let team="Qarabağ";
 let page="home";
 let newsFilter="Hamısı";
+
+const LIVE_URL=
+"https://raw.githubusercontent.com/elvinhesenov198888-ops/Football-AZ/main/live.json";
 
 function esc(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
@@ -238,23 +289,46 @@ let src=safeUrl(url);
 return src?`<img src="${esc(src)}" loading="lazy" onerror="this.style.display='none'" alt="">`:"";
 }
 
+function formatDate(value){
+let d=new Date(value);
+if(Number.isNaN(d.getTime()))return "";
+return d.toLocaleString("az-AZ",{
+timeZone:"Asia/Baku"
+});
+}
+
 async function load(){
 try{
 let r=await fetch("football.json?t="+Date.now());
-if(!r.ok)throw Error("Yükləmə xətası");
+if(!r.ok)throw Error("Download error");
+
 data=await r.json();
 
-let d=new Date(data.updated);
 document.getElementById("updated").textContent=
-"Yenilənib: "+d.toLocaleString("az-AZ",{
-timeZone:"Asia/Baku"
-});
+"Yenilənib: "+formatDate(data.updated);
 
 show(page);
 }catch(e){
+if(!data&&page!=="live"){
 document.getElementById("content").innerHTML=
-'<div class="card">Məlumat yüklənmədi. Səhifəni yeniləyin.</div>';
+'<div class="card">Məlumat yüklənmədi.</div>';
 }
+}
+}
+
+async function loadLive(){
+try{
+let r=await fetch(LIVE_URL+"?t="+Date.now(),{
+cache:"no-store"
+});
+if(!r.ok)throw Error("Live error");
+liveData=await r.json();
+liveError=false;
+}catch(e){
+liveError=true;
+}
+
+if(page==="live"||page==="home")show(page);
 }
 
 function selectTeam(t){
@@ -300,27 +374,20 @@ if(e.idEvent)unique.set(e.idEvent,e);
 
 let events=[...unique.values()];
 
-let next=events.filter(e=>
+return {
+next:events.filter(e=>
 !finished(e)&&eventTime(e)>=Date.now()
-).sort((a,b)=>eventTime(a)-eventTime(b));
+).sort((a,b)=>eventTime(a)-eventTime(b)),
 
-let last=events.filter(finished)
-.sort((a,b)=>eventTime(b)-eventTime(a));
-
-return {next,last};
+last:events.filter(finished)
+.sort((a,b)=>eventTime(b)-eventTime(a))
+};
 }
 
 function dateText(e){
 let t=eventTime(e);
 if(!Number.isFinite(t))return esc(e.dateEvent||"");
-return new Date(t).toLocaleString("az-AZ",{
-timeZone:"Asia/Baku",
-day:"numeric",
-month:"long",
-year:"numeric",
-hour:"2-digit",
-minute:"2-digit"
-});
+return formatDate(t);
 }
 
 function matchCard(e){
@@ -341,8 +408,8 @@ ${esc(e.strAwayTeam)}
 </div>
 <div class="meta">
 ${dateText(e)}<br>
-${esc(e.strVenue||"")}
-<br>${esc(e.strLeague||"")}
+${esc(e.strVenue||"")}<br>
+${esc(e.strLeague||"")}
 </div>
 </div>`;
 }
@@ -351,6 +418,48 @@ function eventList(events){
 return events.length?
 events.map(matchCard).join(""):
 '<div class="card">Oyun məlumatı mövcud deyil.</div>';
+}
+
+function liveStatus(m){
+let status=m.status||"";
+
+if(status==="HT")return "Fasilə";
+if(status==="FT")return "Oyun bitdi";
+if(status==="P")return "Penaltilər";
+if(status==="BT")return "Fasilə";
+if(status==="SUSP")return "Dayandırılıb";
+if(status==="INT")return "Fasilə verilib";
+
+return m.minute!=null?
+m.minute+"-ci dəqiqə":
+"Canlı oyun";
+}
+
+function liveCard(m){
+return `
+<div class="card live-card">
+<div class="live-label">
+<span class="dot"></span>
+${esc(liveStatus(m))}
+</div>
+<div class="match">
+<div class="side">
+${image(m.homeLogo)}
+${esc(m.home)}
+</div>
+<div class="live-score">
+${esc(m.homeScore??"-")} :
+${esc(m.awayScore??"-")}
+</div>
+<div class="side">
+${image(m.awayLogo)}
+${esc(m.away)}
+</div>
+</div>
+<div class="meta">
+${esc(m.league)}
+</div>
+</div>`;
 }
 
 function setNewsFilter(f){
@@ -362,20 +471,16 @@ function newsCard(n){
 let url=safeUrl(n.url);
 if(!url)return "";
 
-let date=new Date(n.date);
-let d=Number.isNaN(date.getTime())?
-"":date.toLocaleDateString("az-AZ",{
-timeZone:"Asia/Baku",
-day:"numeric",
-month:"long",
-year:"numeric"
-});
-
 return `
-<a class="card news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+<a class="card news-card"
+href="${esc(url)}"
+target="_blank"
+rel="noopener noreferrer">
 <span class="source">${esc(n.source)}</span>
 <div class="news-title">${esc(n.title)}</div>
-<div class="news-date">📅 ${esc(d)}</div>
+<div class="news-date">
+📅 ${esc(formatDate(n.date))}
+</div>
 <div class="read">Ətraflı oxu →</div>
 </a>`;
 }
@@ -388,7 +493,50 @@ b.classList.remove("active"));
 
 document.getElementById("nav-"+type).classList.add("active");
 
-if(!data)return;
+let content=document.getElementById("content");
+
+if(type==="live"){
+
+let matches=liveData?.matches||[];
+
+let html=`
+<h2>🔴 Canlı nəticələr</h2>
+<button class="refresh" onclick="loadLive()">
+↻ Nəticələri yenilə
+</button>
+<div class="meta">
+${liveData?"Son yoxlama: "+esc(formatDate(liveData.updated)):""}
+</div>
+<br>`;
+
+if(liveError){
+html+='<div class="card">Canlı məlumatı yeniləmək mümkün olmadı.</div>';
+}
+
+if(!liveData&&!liveError){
+html+='<div class="card">Canlı nəticələr yüklənir...</div>';
+}
+
+if(liveData){
+html+=matches.length?
+matches.map(liveCard).join(""):
+'<div class="card club"><h2>⚽</h2>Son yoxlamada canlı oyun tapılmadı.</div>';
+}
+
+html+=`
+<div class="card meta">
+Məlumat mənbəyi: API-Football<br>
+Planlaşdırılmış yenilənmə: 15 dəqiqə
+</div>`;
+
+content.innerHTML=html;
+return;
+}
+
+if(!data){
+content.innerHTML='<div class="loading">Yüklənir...</div>';
+return;
+}
 
 let t=data.teams?.[team]||{};
 let {next,last}=splitEvents(t);
@@ -396,20 +544,27 @@ let html="";
 
 if(type==="home"){
 let info=t.info?.[0]||{};
+let matches=liveData?.matches||[];
 
 html=`
 <div class="card club">
 ${image(info.strBadge||info.strTeamBadge)}
 <h2>${esc(team)} FK</h2>
 <div class="meta">${esc(info.strStadium||"")}</div>
-</div>
+</div>`;
+
+if(matches.length){
+html+="<h2>🔴 Canlı oyunlar</h2>";
+html+=matches.map(liveCard).join("");
+}
+
+html+=`
 <h2>📅 Növbəti oyun</h2>
 ${eventList(next.slice(0,1))}
 <h2>⚽ Son nəticə</h2>
 ${eventList(last.slice(0,1))}
 <h2>📰 Son xəbərlər</h2>
-${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}
-`;
+${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}`;
 }
 
 if(type==="games"){
@@ -461,12 +616,19 @@ html+="</table></div>";
 if(type==="news"){
 html="<h2>📰 Futbol xəbərləri</h2>";
 
-let filters=["Hamısı","Qarabağ FK","Sabah FK","PFL","Azərbaycan futbolu"];
+let filters=[
+"Hamısı",
+"Qarabağ FK",
+"Sabah FK",
+"PFL",
+"Azərbaycan futbolu"
+];
 
 html+='<div class="filters">';
 
 filters.forEach(f=>{
-html+=`<button class="${newsFilter===f?"active":""}" onclick="setNewsFilter('${f}')">${f}</button>`;
+html+=`<button class="${newsFilter===f?"active":""}"
+onclick="setNewsFilter('${f}')">${f}</button>`;
 });
 
 html+="</div>";
@@ -492,12 +654,15 @@ html+=`
 </div>`;
 }
 
-document.getElementById("content").innerHTML=html;
+content.innerHTML=html;
 }
 
 load();
-setInterval(load,300000);
-</script>
+loadLive();
 
+setInterval(load,300000);
+setInterval(loadLive,60000);
+
+</script>
 </body>
 </html>
