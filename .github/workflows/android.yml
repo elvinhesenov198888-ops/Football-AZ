@@ -20,12 +20,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android packages
+      - name: Use installed Android SDK
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -86,6 +86,8 @@ jobs:
           }
           EOF
 
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -110,7 +112,6 @@ jobs:
                       </intent-filter>
 
                   </activity>
-
               </application>
           </manifest>
           EOF
@@ -157,7 +158,6 @@ jobs:
                   android:strokeColor="#142238"
                   android:strokeWidth="4"
                   android:pathData="M54,36 L54,19 M71,48 L87,42 M65,68 L76,82 M43,68 L32,82 M37,48 L21,42"/>
-
           </vector>
           EOF
 
@@ -199,6 +199,7 @@ jobs:
                   settings.setAllowFileAccess(false);
                   settings.setAllowContentAccess(false);
                   settings.setSupportMultipleWindows(false);
+
                   settings.setMixedContentMode(
                       WebSettings.MIXED_CONTENT_NEVER_ALLOW
                   );
@@ -212,6 +213,7 @@ jobs:
                           WebView view,
                           WebResourceRequest request
                       ) {
+
                           Uri uri = request.getUrl();
 
                           String host = uri.getHost();
@@ -224,6 +226,7 @@ jobs:
 
                           if ("https".equals(scheme)
                               || "http".equals(scheme)) {
+
                               try {
                                   startActivity(
                                       new Intent(Intent.ACTION_VIEW, uri)
