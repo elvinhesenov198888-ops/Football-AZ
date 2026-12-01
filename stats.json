@@ -1,0 +1,16 @@
+{
+  "updated": "2026-12-01T22:35:24.370774+00:00",
+  "season": 2026,
+  "teams": {
+    "Qarabağ": {
+      "id": 556,
+      "players": [],
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    "Sabah": {
+      "id": 5496,
+      "players": [],
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    }
+  }
+}
