@@ -3,9 +3,15 @@ name: Football AZ Statistics
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: football-statistics
+  cancel-in-progress: false
 
 jobs:
   statistics:
@@ -17,11 +23,13 @@ jobs:
       - name: Install libraries
         run: pip install requests beautifulsoup4
 
-      - name: Test GioScore
+      - name: Download player statistics
         run: |
           python3 <<'PY'
           import requests
           import json
+          import re
+          from pathlib import Path
           from bs4 import BeautifulSoup
           from datetime import datetime, timezone
 
@@ -30,66 +38,188 @@ jobs:
               "Sabah": "https://gioscore.com/football/team/sabah/138649"
           }
 
+          path = Path("stats.json")
+
+          try:
+              previous = json.loads(path.read_text())
+          except Exception:
+              previous = {}
+
+          now = datetime.now(timezone.utc).isoformat()
+
           output = {
-              "updated": datetime.now(timezone.utc).isoformat(),
+              "updated": now,
               "source": "GioScore",
               "season": 2026,
               "teams": {}
           }
 
-          for name, url in teams.items():
+          positions = {
+              "Goalkeepers": "Qapıçı",
+              "Defenders": "Müdafiəçi",
+              "Midfielders": "Yarımmüdafiəçi",
+              "Attackers": "Hücumçu"
+          }
+
+          def number(value):
               try:
-                  response = requests.get(url, timeout=30)
+                  return int(value.replace(",", "").strip())
+              except Exception:
+                  return None
+
+          def rating(value):
+              try:
+                  return float(value)
+              except Exception:
+                  return None
+
+          for team, url in teams.items():
+
+              try:
+                  response = requests.get(
+                      url,
+                      timeout=30
+                  )
+
                   response.raise_for_status()
 
                   soup = BeautifulSoup(
-                      response.text, "html.parser"
+                      response.text,
+                      "html.parser"
                   )
 
-                  tables = []
+                  players = []
+                  position = ""
+                  found = False
 
                   for table in soup.find_all("table"):
-                      rows = []
 
-                      for tr in table.find_all("tr"):
+                      rows = table.find_all("tr")
+
+                      if not rows:
+                          continue
+
+                      headers = [
+                          c.get_text(" ", strip=True)
+                          for c in rows[0].find_all(
+                              ["th", "td"]
+                          )
+                      ]
+
+                      required = [
+                          "No.", "Player", "Age",
+                          "Nationality", "Apps",
+                          "Min", "G", "A", "Rating"
+                      ]
+
+                      if not all(
+                          h in headers for h in required
+                      ):
+                          continue
+
+                      found = True
+
+                      for tr in rows[1:]:
+
                           cells = [
                               c.get_text(" ", strip=True)
-                              for c in tr.find_all(["th", "td"])
+                              for c in tr.find_all(
+                                  ["th", "td"]
+                              )
                           ]
 
-                          if cells:
-                              rows.append(cells)
+                          if len(cells) == 1:
+                              for key, value in positions.items():
+                                  if key in cells[0]:
+                                      position = value
+                              continue
 
-                      if rows:
-                          tables.append(rows)
+                          if len(cells) != len(headers):
+                              continue
 
-                  output["teams"][name] = {
+                          row = dict(zip(headers, cells))
+
+                          name = row["Player"].strip()
+
+                          name = re.sub(
+                              r"\s+\d+\s+CS$", "", name
+                          )
+
+                          name = re.sub(
+                              r"\s+U23$", "", name
+                          )
+
+                          if not name:
+                              continue
+
+                          players.append({
+                              "name": name,
+                              "number": number(row["No."]),
+                              "age": number(row["Age"]),
+                              "nationality": row["Nationality"],
+                              "position": position,
+                              "appearances": number(row["Apps"]),
+                              "minutes": number(row["Min"]),
+                              "goals": number(row["G"]),
+                              "assists": number(row["A"]),
+                              "rating": rating(row["Rating"]),
+                              "yellow": None,
+                              "red": None
+                          })
+
+                      break
+
+                  if not found or not players:
+                      raise RuntimeError(
+                          "Player table unavailable"
+                      )
+
+                  players.sort(
+                      key=lambda p: p["goals"] or 0,
+                      reverse=True
+                  )
+
+                  output["teams"][team] = {
+                      "updated": now,
                       "url": url,
-                      "status": response.status_code,
-                      "table_count": len(tables),
-                      "tables": tables
+                      "count": len(players),
+                      "players": players
                   }
 
-                  print(name, "Tables:", len(tables))
+                  print(team, "Players:", len(players))
 
               except Exception as e:
-                  output["teams"][name] = {
-                      "error": str(e)
+
+                  old = previous.get(
+                      "teams", {}
+                  ).get(team, {})
+
+                  output["teams"][team] = {
+                      **old,
+                      "players": old.get("players", []),
+                      "error": str(e),
+                      "stale": True
                   }
 
-          with open("stats-test.json", "w", encoding="utf-8") as f:
-              json.dump(
-                  output, f,
+                  print(team, "Error:", str(e))
+
+          path.write_text(
+              json.dumps(
+                  output,
                   ensure_ascii=False,
                   indent=2
-              )
+              ),
+              encoding="utf-8"
+          )
+
+          print("Statistics completed")
           PY
 
-      - name: Save test results
+      - name: Save statistics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats-test.json
-          git diff --cached --quiet || git commit -m "Test GioScore statistics"
+          git add stats.json
+          git diff --cached --quiet || git commit -m "Update player statistics"
           git pull --rebase origin main
           git push origin main
