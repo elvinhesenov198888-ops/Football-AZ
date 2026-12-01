@@ -4,7 +4,7 @@ name: Football AZ Live
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5,20,35,50 * * * *'
+    - cron: '5,35 * * * *'
 
 permissions:
   contents: write
@@ -22,26 +22,21 @@ jobs:
 
       - name: Download live scores
         env:
-          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
           python3 <<'PY'
-          import json
           import os
+          import json
           import urllib.request
           from datetime import datetime, timezone
 
-          key = os.environ.get("API_KEY")
-
-          if not key:
-              raise RuntimeError("API key missing")
+          key = os.environ["API_FOOTBALL_KEY"]
 
           url = "https://v3.football.api-sports.io/fixtures?live=all"
 
           req = urllib.request.Request(
               url,
-              headers={
-                  "x-apisports-key": key
-              }
+              headers={"x-apisports-key": key}
           )
 
           with urllib.request.urlopen(req, timeout=30) as r:
@@ -50,12 +45,10 @@ jobs:
           if result.get("errors"):
               raise RuntimeError(str(result["errors"]))
 
-          data = {
-              "updated": datetime.now(timezone.utc).isoformat(),
-              "matches": []
-          }
+          matches = []
 
           for item in result.get("response", []):
+
               league = item.get("league", {})
               teams = item.get("teams", {})
               fixture = item.get("fixture", {})
@@ -64,45 +57,58 @@ jobs:
               home = teams.get("home", {})
               away = teams.get("away", {})
 
+              country = league.get("country", "")
               names = (
                   home.get("name", "") + " " +
                   away.get("name", "")
               ).lower()
 
-              if league.get("country") != "Azerbaijan":
-                  if not any(x in names for x in [
-                      "qarabag", "karabakh", "sabah"
-                  ]):
-                      continue
+              relevant = (
+                  country.lower() == "azerbaijan"
+                  or any(
+                      x in names for x in [
+                          "qarabag",
+                          "karabakh",
+                          "qarabağ",
+                          "sabah"
+                      ]
+                  )
+              )
+
+              if not relevant:
+                  continue
 
               status = fixture.get("status", {})
 
-              data["matches"].append({
+              matches.append({
                   "id": fixture.get("id"),
-                  "league": league.get("name"),
                   "home": home.get("name"),
                   "away": away.get("name"),
                   "homeLogo": home.get("logo"),
                   "awayLogo": away.get("logo"),
                   "homeScore": goals.get("home"),
                   "awayScore": goals.get("away"),
-                  "minute": status.get("elapsed"),
-                  "status": status.get("short")
+                  "league": league.get("name"),
+                  "status": status.get("short"),
+                  "minute": status.get("elapsed")
               })
+
+          data = {
+              "updated": datetime.now(timezone.utc).isoformat(),
+              "matches": matches
+          }
 
           with open("live.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False)
 
-          print("Live matches:", len(data["matches"]))
-          print("Live data saved")
+          print("Live matches:", len(matches))
           PY
 
-      - name: Save live data
+      - name: Save live results
         run: |
-          git config user.name "Football AZ Bot"
-          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add live.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update live scores"
-            git push
-          fi
+          git diff --cached --quiet || git commit -m "Update live scores"
+          git pull --rebase origin main
+          git push origin main
