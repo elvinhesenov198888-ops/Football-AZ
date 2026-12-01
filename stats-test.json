@@ -1,0 +1,1453 @@
+{
+  "updated": "2026-12-01T22:38:47.544071+00:00",
+  "source": "GioScore",
+  "season": 2026,
+  "teams": {
+    "Qarabağ": {
+      "url": "https://gioscore.com/football/team/qarabag/5317",
+      "status": 200,
+      "table_count": 5,
+      "tables": [
+        [
+          [
+            "Date",
+            "Competition",
+            "V",
+            "Opponent",
+            "Res",
+            "Shots / on tgt",
+            "Fouls"
+          ],
+          [
+            "Sun 29 Nov",
+            "Premier League",
+            "H",
+            "Sumqayıt",
+            "4-2",
+            "13 / 6",
+            "10"
+          ],
+          [
+            "Sun 22 Nov",
+            "Premier League",
+            "A",
+            "Kapaz",
+            "0-0",
+            "15 / 4",
+            "8"
+          ],
+          [
+            "Fri 06 Nov",
+            "Premier League",
+            "H",
+            "Turan Tovuz",
+            "0-1",
+            "14 / 5",
+            "9"
+          ],
+          [
+            "Sat 31 Oct",
+            "Premier League",
+            "A",
+            "Qabala",
+            "0-0",
+            "10 / 1",
+            "12"
+          ],
+          [
+            "Sun 25 Oct",
+            "Premier League",
+            "A",
+            "Sabah",
+            "0-0",
+            "5 / 2",
+            "13"
+          ],
+          [
+            "Sat 17 Oct",
+            "Premier League",
+            "H",
+            "Neftçi",
+            "3-3",
+            "19 / 9",
+            "13"
+          ],
+          [
+            "Sun 11 Oct",
+            "Premier League",
+            "A",
+            "İmişli FK",
+            "2-0",
+            "15 / 7",
+            "8"
+          ],
+          [
+            "Fri 18 Sep",
+            "Premier League",
+            "H",
+            "S Safa",
+            "1-0",
+            "20 / 7",
+            "15"
+          ],
+          [
+            "Sun 13 Sep",
+            "Premier League",
+            "A",
+            "Zira",
+            "1-1",
+            "17 / 3",
+            "16"
+          ],
+          [
+            "Sun 06 Sep",
+            "Premier League",
+            "H",
+            "Araz",
+            "3-2",
+            "16 / 9",
+            "4"
+          ],
+          [
+            "Mon 31 Aug",
+            "Premier League",
+            "A",
+            "Sumqayıt",
+            "1-0",
+            "15 / 4",
+            "16"
+          ],
+          [
+            "Thu 27 Aug",
+            "Europa Conference League",
+            "H",
+            "FC Twente",
+            "1-4",
+            "9 / 1",
+            "21"
+          ],
+          [
+            "Thu 20 Aug",
+            "Europa Conference League",
+            "A",
+            "FC Twente",
+            "1-0",
+            "7 / 4",
+            "4"
+          ],
+          [
+            "Mon 17 Aug",
+            "Premier League",
+            "H",
+            "Şamaxı FK",
+            "3-1",
+            "23 / 11",
+            "8"
+          ],
+          [
+            "Thu 13 Aug",
+            "Europa Conference League",
+            "H",
+            "Dynamo Kyiv",
+            "2-0",
+            "14 / 3",
+            "4"
+          ],
+          [
+            "Thu 06 Aug",
+            "Europa Conference League",
+            "A",
+            "Dynamo Kyiv",
+            "0-1",
+            "5 / 2",
+            "11"
+          ],
+          [
+            "Thu 30 Jul",
+            "Europa League",
+            "A",
+            "CSKA Sofia",
+            "pens 4-5 0-0",
+            "16 / 5",
+            "14"
+          ],
+          [
+            "Thu 23 Jul",
+            "Europa League",
+            "H",
+            "CSKA Sofia",
+            "0-0",
+            "12 / 5",
+            "11"
+          ],
+          [
+            "Thu 16 Jul",
+            "Europa League",
+            "A",
+            "Vestri",
+            "3-0",
+            "—",
+            "6"
+          ],
+          [
+            "Thu 09 Jul",
+            "Europa League",
+            "H",
+            "Vestri",
+            "3-0",
+            "17 / 5",
+            "4"
+          ]
+        ],
+        [
+          [
+            "Conceded 14",
+            "Minute",
+            "Scored 28"
+          ],
+          [
+            "3",
+            "",
+            "1-15′",
+            "",
+            "3"
+          ],
+          [
+            "0",
+            "",
+            "16-30′",
+            "",
+            "4"
+          ],
+          [
+            "2",
+            "",
+            "31-45+′",
+            "",
+            "4"
+          ],
+          [
+            "3",
+            "",
+            "46-60′",
+            "",
+            "5"
+          ],
+          [
+            "1",
+            "",
+            "61-75′",
+            "",
+            "4"
+          ],
+          [
+            "5",
+            "",
+            "76-90+′",
+            "",
+            "8"
+          ]
+        ],
+        [
+          [
+            "#",
+            "Team",
+            "P",
+            "W",
+            "D",
+            "L",
+            "GF",
+            "GA",
+            "GD",
+            "Pts"
+          ],
+          [
+            "1",
+            "Neftçi",
+            "13",
+            "9",
+            "3",
+            "1",
+            "30",
+            "12",
+            "+18",
+            "30"
+          ],
+          [
+            "2",
+            "Sabah",
+            "12",
+            "8",
+            "3",
+            "1",
+            "29",
+            "7",
+            "+22",
+            "27"
+          ],
+          [
+            "3",
+            "Turan Tovuz",
+            "13",
+            "8",
+            "3",
+            "2",
+            "16",
+            "9",
+            "+7",
+            "27"
+          ],
+          [
+            "4",
+            "Qarabağ",
+            "12",
+            "6",
+            "5",
+            "1",
+            "18",
+            "10",
+            "+8",
+            "23"
+          ],
+          [
+            "5",
+            "Zira",
+            "13",
+            "5",
+            "5",
+            "3",
+            "18",
+            "18",
+            "0",
+            "20"
+          ],
+          [
+            "6",
+            "Kapaz",
+            "12",
+            "5",
+            "3",
+            "4",
+            "11",
+            "12",
+            "−1",
+            "18"
+          ],
+          [
+            "7",
+            "Şamaxı FK",
+            "13",
+            "4",
+            "5",
+            "4",
+            "19",
+            "18",
+            "+1",
+            "17"
+          ],
+          [
+            "···"
+          ],
+          [
+            "12",
+            "Araz",
+            "13",
+            "0",
+            "4",
+            "9",
+            "12",
+            "28",
+            "−16",
+            "4"
+          ]
+        ],
+        [
+          [
+            "Competition",
+            "P",
+            "W-D-L",
+            "",
+            "Goals"
+          ],
+          [
+            "Premier League 4th of 12 · 23 pts · next: Araz (A) 7 Dec",
+            "12",
+            "6-5-1",
+            "",
+            "18:10"
+          ],
+          [
+            "Europa Conference League last: L 1-4 v FC Twente , 27 Aug",
+            "4",
+            "2-0-2",
+            "",
+            "4:5"
+          ],
+          [
+            "Europa League last: D 0-0 v CSKA Sofia , 30 Jul",
+            "4",
+            "2-2-0",
+            "",
+            "6:0"
+          ],
+          [
+            "All official",
+            "20",
+            "10-7-3",
+            "",
+            "28:15"
+          ]
+        ],
+        [
+          [
+            "No.",
+            "Player",
+            "Age",
+            "Nationality",
+            "Apps",
+            "Min",
+            "G",
+            "A",
+            "Rating"
+          ],
+          [
+            "Goalkeepers (2)"
+          ],
+          [
+            "23",
+            "Martin Zlomislic 3 CS",
+            "28",
+            "Bosnia and Herzegovina",
+            "6",
+            "540",
+            "0",
+            "0",
+            "6.43"
+          ],
+          [
+            "1",
+            "Shahrudin Mahammadaliyev 2 CS",
+            "32",
+            "Azerbaijan",
+            "4",
+            "360",
+            "0",
+            "0",
+            "6.47"
+          ],
+          [
+            "Defenders (9)"
+          ],
+          [
+            "4",
+            "Bence Várkonyi",
+            "24",
+            "Hungary",
+            "12",
+            "1045",
+            "0",
+            "0",
+            "6.59"
+          ],
+          [
+            "5",
+            "Bruno Langa",
+            "29",
+            "Mozambique",
+            "11",
+            "990",
+            "0",
+            "1",
+            "6.63"
+          ],
+          [
+            "25",
+            "Cebrail Makreckis",
+            "26",
+            "Latvia",
+            "11",
+            "975",
+            "0",
+            "0",
+            "6.66"
+          ],
+          [
+            "2",
+            "Matheus Silva",
+            "29",
+            "Brazil",
+            "12",
+            "841",
+            "0",
+            "0",
+            "6.54"
+          ],
+          [
+            "55",
+            "Badavi Hüseynov",
+            "35",
+            "Azerbaijan",
+            "5",
+            "250",
+            "0",
+            "0",
+            "6.61"
+          ],
+          [
+            "13",
+            "Bahlul Mustafazada",
+            "29",
+            "Azerbaijan",
+            "3",
+            "188",
+            "0",
+            "0",
+            "6.49"
+          ],
+          [
+            "30",
+            "Abbas Hüseynov",
+            "31",
+            "Azerbaijan",
+            "0",
+            "—",
+            "0",
+            "—",
+            "—"
+          ],
+          [
+            "39",
+            "JG Jérémie Gnali",
+            "24",
+            "France",
+            "0",
+            "—",
+            "0",
+            "—",
+            "—"
+          ],
+          [
+            "44",
+            "Elvin Cafarquliyev",
+            "26",
+            "Azerbaijan",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Midfielders (8)"
+          ],
+          [
+            "20",
+            "Kady Borges",
+            "30",
+            "Brazil",
+            "9",
+            "693",
+            "1",
+            "0",
+            "6.72"
+          ],
+          [
+            "8",
+            "Marko Jankovic",
+            "31",
+            "Montenegro",
+            "11",
+            "631",
+            "1",
+            "0",
+            "6.60"
+          ],
+          [
+            "33",
+            "Diego Rosa",
+            "24",
+            "Brazil",
+            "8",
+            "586",
+            "0",
+            "0",
+            "6.85"
+          ],
+          [
+            "35",
+            "Pedro Bicalho",
+            "25",
+            "Brazil",
+            "10",
+            "459",
+            "0",
+            "0",
+            "6.64"
+          ],
+          [
+            "10",
+            "Joni Montiel",
+            "28",
+            "Spain",
+            "6",
+            "361",
+            "1",
+            "0",
+            "6.83"
+          ],
+          [
+            "88",
+            "Samuel Lobato",
+            "25",
+            "Portugal",
+            "10",
+            "—",
+            "0",
+            "1",
+            "6.75"
+          ],
+          [
+            "11",
+            "Reda Khadra",
+            "25",
+            "Germany",
+            "5",
+            "—",
+            "0",
+            "0",
+            "6.38"
+          ],
+          [
+            "32",
+            "HC Hikmat Cabrayilzada U23",
+            "19",
+            "Azerbaijan",
+            "0",
+            "—",
+            "0",
+            "—",
+            "—"
+          ],
+          [
+            "Attackers (6)"
+          ],
+          [
+            "21",
+            "Oleksiy Kashchuk",
+            "26",
+            "Ukraine",
+            "12",
+            "723",
+            "5",
+            "1",
+            "6.87"
+          ],
+          [
+            "29",
+            "Renaldo Cephas",
+            "26",
+            "Jamaica",
+            "11",
+            "714",
+            "4",
+            "2",
+            "6.75"
+          ],
+          [
+            "7",
+            "Jaly Mouaddib",
+            "26",
+            "France",
+            "12",
+            "654",
+            "2",
+            "1",
+            "6.73"
+          ],
+          [
+            "9",
+            "Zakaria Sawo",
+            "26",
+            "Sweden",
+            "6",
+            "428",
+            "0",
+            "1",
+            "6.56"
+          ],
+          [
+            "22",
+            "Musa Qurbanly",
+            "24",
+            "Azerbaijan",
+            "11",
+            "378",
+            "2",
+            "0",
+            "6.66"
+          ],
+          [
+            "19",
+            "Taofeek Ismaheel",
+            "26",
+            "Nigeria",
+            "7",
+            "336",
+            "1",
+            "0",
+            "6.81"
+          ]
+        ]
+      ]
+    },
+    "Sabah": {
+      "url": "https://gioscore.com/football/team/sabah/138649",
+      "status": 200,
+      "table_count": 5,
+      "tables": [
+        [
+          [
+            "Date",
+            "Competition",
+            "V",
+            "Opponent",
+            "Res",
+            "Shots / on tgt",
+            "Fouls"
+          ],
+          [
+            "Tue 01 Dec",
+            "Azerbaidjan Cup",
+            "H",
+            "İmişli FK",
+            "pens 4-3 1-1",
+            "28 / 7",
+            "—"
+          ],
+          [
+            "Sat 28 Nov",
+            "Premier League",
+            "H",
+            "Araz",
+            "2-0",
+            "22 / 5",
+            "23"
+          ],
+          [
+            "Wed 25 Nov",
+            "Champions League",
+            "H",
+            "FC Barcelona",
+            "1-4",
+            "8 / 3",
+            "9"
+          ],
+          [
+            "Fri 20 Nov",
+            "Premier League",
+            "A",
+            "Sumqayıt",
+            "5-1",
+            "19 / 8",
+            "14"
+          ],
+          [
+            "Sun 08 Nov",
+            "Premier League",
+            "H",
+            "Şamaxı FK",
+            "2-2",
+            "12 / 4",
+            "14"
+          ],
+          [
+            "Wed 04 Nov",
+            "Champions League",
+            "A",
+            "Viking",
+            "1-4",
+            "16 / 4",
+            "9"
+          ],
+          [
+            "Fri 30 Oct",
+            "Premier League",
+            "A",
+            "Turan Tovuz",
+            "2-3",
+            "4 / 4",
+            "16"
+          ],
+          [
+            "Sun 25 Oct",
+            "Premier League",
+            "H",
+            "Qarabağ",
+            "0-0",
+            "8 / 2",
+            "11"
+          ],
+          [
+            "Tue 20 Oct",
+            "Champions League",
+            "H",
+            "Borussia Dortmund",
+            "1-2",
+            "13 / 4",
+            "8"
+          ],
+          [
+            "Sat 17 Oct",
+            "Premier League",
+            "A",
+            "Qabala",
+            "4-0",
+            "17 / 7",
+            "12"
+          ],
+          [
+            "Tue 13 Oct",
+            "Champions League",
+            "H",
+            "Slavia Praha",
+            "2-0",
+            "13 / 6",
+            "15"
+          ],
+          [
+            "Fri 09 Oct",
+            "Premier League",
+            "A",
+            "Neftçi",
+            "0-0",
+            "11 / 4",
+            "21"
+          ],
+          [
+            "Sat 19 Sep",
+            "Premier League",
+            "H",
+            "İmişli FK",
+            "3-1",
+            "13 / 7",
+            "17"
+          ],
+          [
+            "Mon 14 Sep",
+            "Premier League",
+            "A",
+            "S Safa",
+            "3-0",
+            "18 / 7",
+            "15"
+          ],
+          [
+            "Thu 10 Sep",
+            "Champions League",
+            "A",
+            "Manchester United",
+            "0-4",
+            "11 / 0",
+            "13"
+          ],
+          [
+            "Sat 05 Sep",
+            "Premier League",
+            "H",
+            "Zira",
+            "5-0",
+            "12 / 7",
+            "15"
+          ],
+          [
+            "Mon 31 Aug",
+            "Premier League",
+            "A",
+            "Araz",
+            "1-0",
+            "20 / 8",
+            "14"
+          ],
+          [
+            "Tue 25 Aug",
+            "Champions League",
+            "H",
+            "Hapoel Be'er Sheva",
+            "5-2",
+            "35 / 13",
+            "21"
+          ],
+          [
+            "Wed 19 Aug",
+            "Champions League",
+            "A",
+            "Hapoel Be'er Sheva",
+            "1-2",
+            "8 / 5",
+            "6"
+          ],
+          [
+            "Sat 15 Aug",
+            "Premier League",
+            "H",
+            "Kapaz",
+            "2-0",
+            "13 / 4",
+            "17"
+          ],
+          [
+            "Tue 11 Aug",
+            "Champions League",
+            "H",
+            "AGF",
+            "4-0",
+            "29 / 10",
+            "11"
+          ],
+          [
+            "Wed 05 Aug",
+            "Champions League",
+            "A",
+            "AGF",
+            "1-2",
+            "15 / 4",
+            "11"
+          ],
+          [
+            "Tue 28 Jul",
+            "Champions League",
+            "A",
+            "KuPS",
+            "2-0",
+            "8 / 4",
+            "17"
+          ],
+          [
+            "Tue 21 Jul",
+            "Champions League",
+            "H",
+            "KuPS",
+            "1-0",
+            "13 / 4",
+            "9"
+          ],
+          [
+            "Tue 14 Jul",
+            "Champions League",
+            "A",
+            "The New Saints",
+            "2-1",
+            "12 / 6",
+            "7"
+          ],
+          [
+            "Tue 07 Jul",
+            "Champions League",
+            "H",
+            "The New Saints",
+            "2-0",
+            "13 / 4",
+            "8"
+          ]
+        ],
+        [
+          [
+            "Conceded 26",
+            "Minute",
+            "Scored 39"
+          ],
+          [
+            "2",
+            "",
+            "1-15′",
+            "",
+            "4"
+          ],
+          [
+            "7",
+            "",
+            "16-30′",
+            "",
+            "7"
+          ],
+          [
+            "4",
+            "",
+            "31-45+′",
+            "",
+            "5"
+          ],
+          [
+            "4",
+            "",
+            "46-60′",
+            "",
+            "6"
+          ],
+          [
+            "5",
+            "",
+            "61-75′",
+            "",
+            "10"
+          ],
+          [
+            "4",
+            "",
+            "76-90+′",
+            "",
+            "7"
+          ]
+        ],
+        [
+          [
+            "#",
+            "Team",
+            "P",
+            "W",
+            "D",
+            "L",
+            "GF",
+            "GA",
+            "GD",
+            "Pts"
+          ],
+          [
+            "1",
+            "Neftçi",
+            "13",
+            "9",
+            "3",
+            "1",
+            "30",
+            "12",
+            "+18",
+            "30"
+          ],
+          [
+            "2",
+            "Sabah",
+            "12",
+            "8",
+            "3",
+            "1",
+            "29",
+            "7",
+            "+22",
+            "27"
+          ],
+          [
+            "3",
+            "Turan Tovuz",
+            "13",
+            "8",
+            "3",
+            "2",
+            "16",
+            "9",
+            "+7",
+            "27"
+          ],
+          [
+            "4",
+            "Qarabağ",
+            "12",
+            "6",
+            "5",
+            "1",
+            "18",
+            "10",
+            "+8",
+            "23"
+          ],
+          [
+            "5",
+            "Zira",
+            "13",
+            "5",
+            "5",
+            "3",
+            "18",
+            "18",
+            "0",
+            "20"
+          ],
+          [
+            "···"
+          ],
+          [
+            "12",
+            "Araz",
+            "13",
+            "0",
+            "4",
+            "9",
+            "12",
+            "28",
+            "−16",
+            "4"
+          ]
+        ],
+        [
+          [
+            "Competition",
+            "P",
+            "W-D-L",
+            "",
+            "Goals"
+          ],
+          [
+            "Premier League 2nd of 12 · 27 pts · next: Zira (A) 4 Dec",
+            "12",
+            "8-3-1",
+            "",
+            "29:7"
+          ],
+          [
+            "Champions League next: Villarreal (A) 8 Dec",
+            "13",
+            "7-0-6",
+            "",
+            "23:21"
+          ],
+          [
+            "Azerbaidjan Cup last: D 1-1 v İmişli FK , 1 Dec",
+            "1",
+            "0-1-0",
+            "",
+            "1:1"
+          ],
+          [
+            "All official",
+            "26",
+            "15-4-7",
+            "",
+            "53:29"
+          ]
+        ],
+        [
+          [
+            "No.",
+            "Player",
+            "Age",
+            "Nationality",
+            "Apps",
+            "Min",
+            "G",
+            "A",
+            "Rating"
+          ],
+          [
+            "Goalkeepers (3)"
+          ],
+          [
+            "92",
+            "Stas Pokatilov 4 CS",
+            "33",
+            "Kazakhstan",
+            "8",
+            "720",
+            "0",
+            "0",
+            "6.56"
+          ],
+          [
+            "94",
+            "Ravan Mirzammadov U23 4 CS",
+            "21",
+            "Azerbaijan",
+            "4",
+            "360",
+            "0",
+            "0",
+            "6.50"
+          ],
+          [
+            "1",
+            "Amin Ramazanov U23",
+            "23",
+            "Azerbaijan",
+            "0",
+            "—",
+            "0",
+            "—",
+            "—"
+          ],
+          [
+            "Defenders (7)"
+          ],
+          [
+            "27",
+            "Tymoteusz Puchacz",
+            "27",
+            "Poland",
+            "10",
+            "832",
+            "1",
+            "1",
+            "6.81"
+          ],
+          [
+            "4",
+            "Aden McCarthy U23",
+            "22",
+            "South Africa",
+            "10",
+            "774",
+            "0",
+            "0",
+            "6.56"
+          ],
+          [
+            "5",
+            "Rahman Dashdamirov",
+            "27",
+            "Azerbaijan",
+            "8",
+            "676",
+            "1",
+            "0",
+            "6.53"
+          ],
+          [
+            "80",
+            "Akim Zedadka",
+            "31",
+            "Algeria",
+            "6",
+            "540",
+            "0",
+            "0",
+            "6.43"
+          ],
+          [
+            "17",
+            "Tellur Mütallimov",
+            "31",
+            "Azerbaijan",
+            "6",
+            "508",
+            "0",
+            "1",
+            "6.61"
+          ],
+          [
+            "33",
+            "Júnior Almeida",
+            "26",
+            "Brazil",
+            "7",
+            "444",
+            "0",
+            "0",
+            "6.45"
+          ],
+          [
+            "3",
+            "Steve Solvet",
+            "30",
+            "Guadeloupe",
+            "6",
+            "427",
+            "0",
+            "0",
+            "6.68"
+          ],
+          [
+            "Midfielders (8)"
+          ],
+          [
+            "13",
+            "Ivan Lepinjica",
+            "27",
+            "Croatia",
+            "10",
+            "670",
+            "1",
+            "0",
+            "6.79"
+          ],
+          [
+            "6",
+            "Abdulakh Khaybulayev",
+            "25",
+            "Azerbaijan",
+            "10",
+            "642",
+            "2",
+            "0",
+            "6.57"
+          ],
+          [
+            "10",
+            "Aleksey Isayev",
+            "31",
+            "Azerbaijan",
+            "10",
+            "616",
+            "3",
+            "2",
+            "6.73"
+          ],
+          [
+            "37",
+            "Du Queiroz",
+            "26",
+            "Brazil",
+            "8",
+            "517",
+            "0",
+            "3",
+            "6.62"
+          ],
+          [
+            "7",
+            "Umarali Rakhmonaliev U23",
+            "23",
+            "Uzbekistan",
+            "7",
+            "432",
+            "1",
+            "2",
+            "6.71"
+          ],
+          [
+            "88",
+            "Rodrigo Fernandes",
+            "48",
+            "Brazil",
+            "5",
+            "226",
+            "0",
+            "0",
+            "6.46"
+          ],
+          [
+            "16",
+            "Rauf Rüstamli U23",
+            "23",
+            "Azerbaijan",
+            "1",
+            "9",
+            "0",
+            "0",
+            "6.50"
+          ],
+          [
+            "22",
+            "Zinédine Ould Khaled",
+            "26",
+            "France",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Attackers (9)"
+          ],
+          [
+            "20",
+            "Joy-Lance Mickels",
+            "32",
+            "Germany",
+            "10",
+            "557",
+            "8",
+            "0",
+            "6.81"
+          ],
+          [
+            "8",
+            "Christian Nwachukwu U23",
+            "20",
+            "Nigeria",
+            "9",
+            "520",
+            "1",
+            "2",
+            "6.65"
+          ],
+          [
+            "18",
+            "Carlos Eduardo Borges Parente",
+            "24",
+            "Brazil",
+            "8",
+            "460",
+            "1",
+            "2",
+            "6.55"
+          ],
+          [
+            "21",
+            "Veljko Simic",
+            "31",
+            "Serbia",
+            "7",
+            "457",
+            "2",
+            "0",
+            "6.60"
+          ],
+          [
+            "11",
+            "Kaheem Parris",
+            "26",
+            "Jamaica",
+            "9",
+            "422",
+            "1",
+            "0",
+            "6.58"
+          ],
+          [
+            "99",
+            "Orphé Mbina",
+            "26",
+            "Gabon",
+            "10",
+            "417",
+            "2",
+            "0",
+            "6.66"
+          ],
+          [
+            "34",
+            "Xander Severina",
+            "25",
+            "Curaçao",
+            "6",
+            "346",
+            "4",
+            "2",
+            "7.12"
+          ],
+          [
+            "23",
+            "Younes Lachaab U23",
+            "21",
+            "France",
+            "6",
+            "236",
+            "0",
+            "1",
+            "6.55"
+          ],
+          [
+            "9",
+            "Khayal Aliyev U23",
+            "22",
+            "Azerbaijan",
+            "2",
+            "26",
+            "1",
+            "0",
+            "7.34"
+          ]
+        ]
+      ]
+    }
+  }
+}
