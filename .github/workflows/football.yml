@@ -71,7 +71,14 @@ jobs:
                   except Exception as e:
                       data["teams"][name][field] = []
                       print(name, field, str(e))
-
+          try:
+              season = api("eventsseason", id="4693", s="2026-2027")
+              for name, team_id in teams.items():
+                  for e in season.get("events") or []:
+                      if team_id in (e.get("idHomeTeam"), e.get("idAwayTeam")):
+                          data["teams"][name]["next"].append(e)
+          except Exception as e:
+              print("Season:", str(e))
           try:
               result = api(
                   "lookuptable",
