@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091321">
-<title>Football AZ 4.0</title>
+<title>Football AZ 5.0</title>
 
 <style>
 *{box-sizing:border-box}
@@ -24,6 +24,7 @@ border-bottom:1px solid #d4af37
 }
 h1{color:#e5c45d;margin:0;font-size:30px}
 h2{font-size:21px;color:#e5c45d}
+h3{color:#e5c45d;font-size:16px}
 .subtitle{
 color:#98a8bd;
 font-size:12px;
@@ -92,7 +93,7 @@ right:0;
 display:flex;
 background:#101d30;
 border-top:1px solid #34445b;
-padding:12px 3px 18px;
+padding:12px 3px calc(18px + env(safe-area-inset-bottom));
 z-index:10
 }
 nav button{
@@ -100,7 +101,8 @@ flex:1;
 background:none;
 border:0;
 color:#91a2b8;
-font-size:10px
+font-size:10px;
+padding:3px
 }
 nav button span{
 display:block;
@@ -204,6 +206,70 @@ border-radius:12px;
 font-weight:bold;
 margin-bottom:16px
 }
+.player-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-bottom:24px
+}
+.player{
+position:relative;
+background:linear-gradient(145deg,#1c304a,#111d2e);
+border:1px solid #304158;
+border-radius:18px;
+overflow:hidden;
+text-align:center;
+padding:14px 8px
+}
+.player-photo{
+height:135px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px
+}
+.player-photo img{
+width:100%;
+height:135px;
+object-fit:contain
+}
+.number{
+position:absolute;
+top:10px;
+left:10px;
+background:#d4af37;
+color:#091321;
+padding:6px 10px;
+border-radius:9px;
+font-size:14px;
+font-weight:bold;
+z-index:1
+}
+.player-name{
+font-size:15px;
+font-weight:bold;
+margin:12px 0 8px
+}
+.player-position{
+color:#e5c45d;
+font-size:12px
+}
+.player-info{
+color:#a5b3c6;
+font-size:11px;
+line-height:1.8;
+margin-top:8px
+}
+.search{
+width:100%;
+padding:15px;
+border:1px solid #34445b;
+background:#142237;
+color:white;
+border-radius:12px;
+font-size:16px;
+margin-bottom:15px
+}
 a{color:#e5c45d}
 .loading{
 text-align:center;
@@ -217,7 +283,7 @@ color:#a5b3c6
 
 <header>
 <h1>⚽ FOOTBALL AZ</h1>
-<div class="subtitle">Azərbaycan futbolunun nəbzi • 4.0</div>
+<div class="subtitle">Azərbaycan futbolunun nəbzi • 5.0</div>
 <div class="subtitle" id="updated">Yüklənir...</div>
 </header>
 
@@ -246,6 +312,10 @@ onclick="selectTeam('Sabah')">SABAH FK</button>
 <span>🔴</span>Canlı
 </button>
 
+<button id="nav-squad" onclick="show('squad')">
+<span>👥</span>Heyət
+</button>
+
 <button id="nav-table" onclick="show('table')">
 <span>🏆</span>Cədvəl
 </button>
@@ -263,6 +333,8 @@ let liveError=false;
 let team="Qarabağ";
 let page="home";
 let newsFilter="Hamısı";
+let squadFilter="Hamısı";
+let playerSearch="";
 
 const LIVE_URL=
 "https://raw.githubusercontent.com/elvinhesenov198888-ops/Football-AZ/main/live.json";
@@ -307,7 +379,11 @@ data=await r.json();
 document.getElementById("updated").textContent=
 "Yenilənib: "+formatDate(data.updated);
 
+if(page==="squad" && document.getElementById("player-search")){
+renderPlayers();
+}else{
 show(page);
+}
 }catch(e){
 if(!data&&page!=="live"){
 document.getElementById("content").innerHTML=
@@ -333,6 +409,8 @@ if(page==="live"||page==="home")show(page);
 
 function selectTeam(t){
 team=t;
+squadFilter="Hamısı";
+playerSearch="";
 document.getElementById("qarabag").classList.toggle("active",t==="Qarabağ");
 document.getElementById("sabah").classList.toggle("active",t==="Sabah");
 show(page);
@@ -422,7 +500,6 @@ events.map(matchCard).join(""):
 
 function liveStatus(m){
 let status=m.status||"";
-
 if(status==="HT")return "Fasilə";
 if(status==="FT")return "Oyun bitdi";
 if(status==="P")return "Penaltilər";
@@ -485,6 +562,123 @@ rel="noopener noreferrer">
 </a>`;
 }
 
+function position(p){
+let s=String(p.strPosition||"").toLowerCase();
+
+if(/goalkeeper|keeper/.test(s))
+return "Qapıçılar";
+
+if(/back|defend|defence|defense/.test(s))
+return "Müdafiəçilər";
+
+if(/midfield/.test(s))
+return "Yarımmüdafiəçilər";
+
+if(/forward|striker|winger|attack/.test(s))
+return "Hücumçular";
+
+return "Digər";
+}
+
+function playerAge(date){
+if(!date)return "";
+
+let d=new Date(date);
+if(Number.isNaN(d.getTime()))return "";
+
+let now=new Date();
+let age=now.getFullYear()-d.getFullYear();
+
+if(now.getMonth()<d.getMonth() ||
+(now.getMonth()===d.getMonth() &&
+now.getDate()<d.getDate())){
+age--;
+}
+
+return age>0&&age<100?age:"";
+}
+
+function playerCard(p){
+let age=playerAge(p.dateBorn);
+let photo=safeUrl(p.strCutout)||
+safeUrl(p.strThumb)||
+safeUrl(p.strRender);
+
+return `
+<div class="player">
+${p.strNumber?`<div class="number">${esc(p.strNumber)}</div>`:""}
+<div class="player-photo">
+${photo?`<img src="${esc(photo)}" loading="lazy" alt="" onerror="this.parentElement.textContent='👤'">`:"👤"}
+</div>
+<div class="player-name">
+${esc(p.strPlayer||"Futbolçu")}
+</div>
+<div class="player-position">
+${esc(p.strPosition||"")}
+</div>
+<div class="player-info">
+${esc(p.strNationality||"")}
+${age?`<br>${age} yaş`:""}
+${p.strHeight?`<br>${esc(p.strHeight)}`:""}
+</div>
+</div>`;
+}
+
+function setSquadFilter(f){
+squadFilter=f;
+show("squad");
+}
+
+function searchPlayers(value){
+playerSearch=value;
+renderPlayers();
+}
+
+function renderPlayers(){
+let target=document.getElementById("player-list");
+if(!target)return;
+
+let players=data?.teams?.[team]?.players||[];
+
+let groups=[
+"Qapıçılar",
+"Müdafiəçilər",
+"Yarımmüdafiəçilər",
+"Hücumçular",
+"Digər"
+];
+
+let filtered=players.filter(p=>
+String(p.strPlayer||"")
+.toLowerCase()
+.includes(playerSearch.toLowerCase())
+);
+
+if(squadFilter!=="Hamısı"){
+filtered=filtered.filter(p=>
+position(p)===squadFilter
+);
+}
+
+let html="";
+
+for(let group of groups){
+let list=filtered.filter(p=>
+position(p)===group
+);
+
+if(!list.length)continue;
+
+html+=`<h3>${group} (${list.length})</h3>`;
+html+='<div class="player-grid">';
+html+=list.map(playerCard).join("");
+html+='</div>';
+}
+
+target.innerHTML=html||
+'<div class="card">Futbolçu məlumatı tapılmadı.</div>';
+}
+
 function show(type){
 page=type;
 
@@ -542,6 +736,43 @@ let t=data.teams?.[team]||{};
 let {next,last}=splitEvents(t);
 let html="";
 
+if(type==="squad"){
+
+let players=t.players||[];
+
+html=`
+<h2>👥 ${esc(team)} FK — Heyət</h2>
+<div class="card">
+Futbolçu sayı: <b>${players.length}</b>
+</div>
+<input class="search"
+id="player-search"
+placeholder="🔍 Futbolçu axtar..."
+value="${esc(playerSearch)}"
+oninput="searchPlayers(this.value)">
+<div class="filters">`;
+
+let filters=[
+"Hamısı",
+"Qapıçılar",
+"Müdafiəçilər",
+"Yarımmüdafiəçilər",
+"Hücumçular",
+"Digər"
+];
+
+filters.forEach(f=>{
+html+=`<button class="${squadFilter===f?"active":""}"
+onclick="setSquadFilter('${f}')">${f}</button>`;
+});
+
+html+='</div><div id="player-list"></div>';
+
+content.innerHTML=html;
+renderPlayers();
+return;
+}
+
 if(type==="home"){
 let info=t.info?.[0]||{};
 let matches=liveData?.matches||[];
@@ -563,6 +794,9 @@ html+=`
 ${eventList(next.slice(0,1))}
 <h2>⚽ Son nəticə</h2>
 ${eventList(last.slice(0,1))}
+<button class="refresh" onclick="show('squad')">
+👥 Komandanın heyətinə bax
+</button>
 <h2>📰 Son xəbərlər</h2>
 ${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}`;
 }
