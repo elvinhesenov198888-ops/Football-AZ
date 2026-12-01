@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */2 * * *'
+  push:
+    paths:
+      - index.html
+      - .github/workflows/football.yml
 
 permissions:
   contents: read
@@ -25,55 +29,64 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download football data
-        env:
-          API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
           python3 <<'PY'
           import json
-          import os
           import urllib.request
           import urllib.parse
           from datetime import datetime, timezone
 
+          BASE = "https://www.thesportsdb.com/api/v1/json/123/"
+
           def api(endpoint, **params):
-              url = "https://v3.football.api-sports.io/" + endpoint
-              url += "?" + urllib.parse.urlencode(params)
+              url = BASE + endpoint + ".php?"
+              url += urllib.parse.urlencode(params)
               req = urllib.request.Request(
                   url,
-                  headers={"x-apisports-key": os.environ["API_KEY"]}
+                  headers={"User-Agent": "FootballAZ/1.0"}
               )
               with urllib.request.urlopen(req, timeout=30) as r:
-                  data = json.load(r)
-              if data.get("errors"):
-                  raise RuntimeError(str(data["errors"]))
-              return data["response"]
-
-          leagues = api("leagues", country="Azerbaijan")
-          league = next(x for x in leagues
-                        if x["league"]["name"] == "Premyer Liqa")
-          league_id = league["league"]["id"]
-          season = max(x["year"] for x in league["seasons"])
-
-          fixtures = api("fixtures",
-                         league=league_id,
-                         season=season,
-                         timezone="Asia/Baku")
-
-          standings = api("standings",
-                          league=league_id,
-                          season=season)
+                  return json.load(r)
 
           data = {
               "updated": datetime.now(timezone.utc).isoformat(),
-              "season": season,
-              "fixtures": fixtures,
-              "standings": standings
+              "teams": {}
           }
+
+          teams = {
+              "Qarabağ": "135702",
+              "Sabah": "138341"
+          }
+
+          for name, team_id in teams.items():
+              data["teams"][name] = {}
+              for field, endpoint, key in [
+                  ("next", "eventsnext", "events"),
+                  ("last", "eventslast", "results"),
+                  ("info", "lookupteam", "teams")
+              ]:
+                  try:
+                      result = api(endpoint, id=team_id)
+                      data["teams"][name][field] = result.get(key) or []
+                  except Exception as e:
+                      data["teams"][name][field] = []
+                      print(name, field, str(e))
+
+          try:
+              result = api(
+                  "lookuptable",
+                  l="4693",
+                  s="2026-2027"
+              )
+              data["standings"] = result.get("table") or []
+          except Exception as e:
+              data["standings"] = []
+              print(str(e))
 
           with open("football.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False)
 
-          print("Football data saved")
+          print("Football AZ data saved")
           PY
 
       - name: Prepare website
@@ -86,4 +99,3 @@ jobs:
           path: public
 
       - uses: actions/deploy-pages@v4
-
