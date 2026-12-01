@@ -5,178 +5,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101722">
-<title>Football AZ</title>
+<title>Football AZ 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#101722;
-color:white;
-font-family:Arial,sans-serif;
-padding-bottom:100px;
-}
-header{
-background:#192333;
-padding:22px 16px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-header strong{
-font-size:24px;
-color:#e9c46a;
-}
+body{margin:0;background:#101722;color:white;font-family:Arial,sans-serif;padding-bottom:100px}
+header{background:#192333;padding:22px 16px;display:flex;align-items:center;justify-content:space-between}
+header strong{font-size:24px;color:#e9c46a}
 main{padding:16px;max-width:800px;margin:auto}
 .teams{display:flex;gap:12px}
-.team{
-flex:1;
-background:#202c3c;
-border:1px solid #354359;
-border-radius:20px;
-padding:20px 8px;
-text-align:center;
-cursor:pointer;
-}
-.team.active{
-border:2px solid #e9c46a;
-background:#283448;
-}
-.team img{
-width:80px;
-height:80px;
-object-fit:contain;
-}
-.card{
-background:#202c3c;
-border-radius:18px;
-padding:18px;
-margin:14px 0;
-}
-.match{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-margin:22px 0;
-}
-.club{
-flex:1;
-text-align:center;
-font-size:14px;
-font-weight:bold;
-}
-.club img{
-width:58px;
-height:58px;
-object-fit:contain;
-display:block;
-margin:0 auto 10px;
-}
-.score{
-text-align:center;
-min-width:75px;
-font-size:25px;
-font-weight:bold;
-color:#e9c46a;
-}
+.team{flex:1;background:#202c3c;border:1px solid #354359;border-radius:20px;padding:22px 8px;text-align:center;cursor:pointer}
+.team.active{border:2px solid #e9c46a;background:#283448}
+.team img{width:80px;height:80px;object-fit:contain}
+.card{background:#202c3c;border-radius:18px;padding:18px;margin:14px 0}
+.match{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0}
+.club{flex:1;text-align:center;font-size:14px;font-weight:bold}
+.club img{width:58px;height:58px;object-fit:contain;display:block;margin:0 auto 10px}
+.score{text-align:center;min-width:75px;font-size:25px;font-weight:bold;color:#e9c46a}
 small,p{color:#a9b7ca}
 h2{font-size:21px}
 .center{text-align:center}
-button{
-border:0;
-border-radius:12px;
-background:#e9c46a;
-color:#101722;
-padding:12px;
-font-weight:bold;
-cursor:pointer;
-}
-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-display:flex;
-justify-content:space-around;
-background:#192333;
-padding:14px 2px;
-border-top:1px solid #354359;
-}
-nav button{
-background:none;
-color:white;
-font-size:11px;
-padding:5px;
-}
-nav span{
-display:block;
-font-size:23px;
-margin-bottom:5px;
-}
-table{
-width:100%;
-border-collapse:collapse;
-font-size:12px;
-}
-td,th{
-padding:12px 4px;
-border-bottom:1px solid #354359;
-text-align:center;
-}
+button{border:0;border-radius:12px;background:#e9c46a;color:#101722;padding:12px;font-weight:bold;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#192333;padding:14px 2px;border-top:1px solid #354359}
+nav button{background:none;color:white;font-size:11px;padding:5px}
+nav button.active{color:#e9c46a}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:12px 4px;border-bottom:1px solid #354359;text-align:center}
 td:nth-child(2){text-align:left}
 .highlight{color:#e9c46a;background:#283448}
 a{color:#e9c46a}
-#status{
-font-size:11px;
-color:#a9b7ca;
-margin:15px 0;
-}
+#status{font-size:11px;color:#a9b7ca;margin:15px 0}
+.tag{display:inline-block;padding:6px 12px;border-radius:20px;background:#354359;font-size:11px;margin-top:10px}
+.finished{color:#7ed9a6}
+.upcoming{color:#e9c46a}
 </style>
 </head>
 <body>
-
 <header>
 <strong>⚽ FOOTBALL AZ</strong>
 <button onclick="load()">↻</button>
 </header>
-
 <main>
 <div class="teams">
-<div class="team" id="qarabag"
-onclick="selectTeam('Qarabağ')">
+<div class="team" id="qarabag" onclick="selectTeam('Qarabağ')">
 <div id="logoQ">🐎</div>
 <h3>Qarabağ FK</h3>
 </div>
-<div class="team" id="sabah"
-onclick="selectTeam('Sabah')">
+<div class="team" id="sabah" onclick="selectTeam('Sabah')">
 <div id="logoS">🛡️</div>
 <h3>Sabah FK</h3>
 </div>
 </div>
-
 <div id="status">Məlumatlar yüklənir...</div>
 <div id="content"></div>
 </main>
-
 <nav>
-<button onclick="show('home')">
-<span>🏠</span>Ana səhifə
-</button>
-<button onclick="show('games')">
-<span>📅</span>Oyunlar
-</button>
-<button onclick="show('table')">
-<span>🏆</span>Cədvəl
-</button>
-<button onclick="show('news')">
-<span>📰</span>Xəbərlər
-</button>
+<button id="nav-home" onclick="show('home')"><span>🏠</span>Ana səhifə</button>
+<button id="nav-games" onclick="show('games')"><span>📅</span>Oyunlar</button>
+<button id="nav-table" onclick="show('table')"><span>🏆</span>Cədvəl</button>
+<button id="nav-news" onclick="show('news')"><span>📰</span>Xəbərlər</button>
 </nav>
-
 <script>
 let data=null;
 let team=localStorage.getItem('team')||'Qarabağ';
-if(!['Qarabağ','Sabah'].includes(team)) team='Qarabağ';
+if(!['Qarabağ','Sabah'].includes(team))team='Qarabağ';
 let page='home';
 
 function esc(v){
@@ -187,14 +79,92 @@ return String(v??'').replace(/[&<>"']/g,c=>({
 }
 
 function badge(url){
-if(!url)return '⚽';
 try{
 let u=new URL(url);
 if(u.protocol!=='https:')return '⚽';
-return `<img src="${esc(u.href)}"
-alt="Klub loqosu" loading="lazy"
-onerror="this.style.display='none'">`;
+return `<img src="${esc(u.href)}" alt="Klub loqosu" onerror="this.style.display='none'">`;
 }catch{return '⚽'}
+}
+
+function clubName(n){
+return ({
+'Sabah Baku':'Sabah FK',
+'Qarabağ':'Qarabağ FK',
+'Qarabag':'Qarabağ FK',
+'Sumqayit':'Sumqayıt',
+'Imisli':'İmişli',
+'Kapaz':'Kəpəz',
+'Zira':'Zirə',
+'Neftchi Baku':'Neftçi PFK',
+'Gabala':'Qəbələ'
+})[n]||n||'';
+}
+
+function leagueName(n){
+return ({
+'Azerbaijan Cup':'Azərbaycan Kuboku',
+'Azerbaijani Premier League':'Azərbaycan Premyer Liqası',
+'UEFA Champions League':'Çempionlar Liqası',
+'UEFA Europa League':'Avropa Liqası',
+'UEFA Conference League':'Konfrans Liqası'
+})[n]||n||'Futbol';
+}
+
+function eventTime(e){
+if(e.strTimestamp){
+let s=e.strTimestamp.replace(' ','T');
+if(!/(Z|[+-]\d{2}:?\d{2})$/.test(s))s+='Z';
+let t=Date.parse(s);
+if(Number.isFinite(t))return t;
+}
+if(e.dateEventLocal&&e.strTimeLocal){
+return Date.parse(e.dateEventLocal+'T'+e.strTimeLocal+'+04:00');
+}
+if(e.dateEvent&&e.strTime){
+return Date.parse(e.dateEvent+'T'+e.strTime+'Z');
+}
+return NaN;
+}
+
+function hasScore(e){
+return e.intHomeScore!=null&&e.intAwayScore!=null&&e.intHomeScore!==''&&e.intAwayScore!=='';
+}
+
+function finished(e){
+return ['FT','AET','PEN','MATCH FINISHED','AFTER EXTRA TIME','AFTER PENALTIES'].includes(String(e.strStatus||'').toUpperCase());
+}
+
+function dateText(e){
+let t=eventTime(e);
+if(Number.isFinite(t)){
+return new Date(t).toLocaleString('az-AZ',{
+timeZone:'Asia/Baku',
+day:'2-digit',month:'2-digit',year:'numeric',
+hour:'2-digit',minute:'2-digit'
+});
+}
+return e.dateEventLocal||e.dateEvent||'Tarix məlum deyil';
+}
+
+function splitEvents(t){
+let map=new Map();
+for(let e of [...(t.next||[]),...(t.last||[])]){
+let key=e.idEvent||[e.strEvent,e.dateEvent].join('|');
+map.set(key,e);
+}
+let next=[],last=[];
+for(let e of map.values()){
+let time=eventTime(e);
+let status=String(e.strStatus||'').toUpperCase();
+if(finished(e)||(Number.isFinite(time)&&time<Date.now())||hasScore(e)){
+last.push(e);
+}else if(!['CANC','CANCELLED','PST','POSTPONED'].includes(status)){
+next.push(e);
+}
+}
+next.sort((a,b)=>(eventTime(a)||Infinity)-(eventTime(b)||Infinity));
+last.sort((a,b)=>(eventTime(b)||0)-(eventTime(a)||0));
+return {next,last};
 }
 
 function selectTeam(name){
@@ -204,112 +174,69 @@ show(page);
 }
 
 async function load(){
-document.getElementById('status').textContent=
-'Məlumatlar yüklənir...';
-
+document.getElementById('status').textContent='Məlumatlar yüklənir...';
 try{
-let response=await fetch(
-'football.json?t='+Date.now(),
-{cache:'no-store'}
-);
-if(!response.ok)throw Error('HTTP');
-data=await response.json();
-
+let r=await fetch('football.json?t='+Date.now(),{cache:'no-store'});
+if(!r.ok)throw Error('HTTP');
+data=await r.json();
 let q=data.teams?.['Qarabağ']?.info?.[0];
 let s=data.teams?.['Sabah']?.info?.[0];
-
-if(q?.strBadge)
-document.getElementById('logoQ').innerHTML=
-badge(q.strBadge);
-
-if(s?.strBadge)
-document.getElementById('logoS').innerHTML=
-badge(s.strBadge);
-
-document.getElementById('status').textContent=
-'● Son yenilənmə: '+
-new Date(data.updated).toLocaleString('az-AZ',{
-timeZone:'Asia/Baku'
-});
-
+if(q?.strBadge)document.getElementById('logoQ').innerHTML=badge(q.strBadge);
+if(s?.strBadge)document.getElementById('logoS').innerHTML=badge(s.strBadge);
+document.getElementById('status').textContent='● Son yenilənmə: '+new Date(data.updated).toLocaleString('az-AZ',{timeZone:'Asia/Baku'});
 show(page);
 }catch(e){
-document.getElementById('status').textContent=
-'Məlumat yüklənmədi. Yenidən yoxla.';
+document.getElementById('status').textContent='Məlumat yüklənmədi. Yenidən yoxla.';
 show(page);
 }
 }
 
 function eventCard(e){
-let date=e.dateEventLocal||e.dateEvent||'';
-let time=e.strTimeLocal?.slice(0,5)||'';
-let hasScore=e.intHomeScore!=null &&
-e.intAwayScore!=null &&
-e.intHomeScore!=='' &&
-e.intAwayScore!=='';
-
-let score=hasScore
-?esc(e.intHomeScore)+' : '+esc(e.intAwayScore)
-:esc(time||'VS');
-
+let t=eventTime(e);
+let time=Number.isFinite(t)?new Date(t).toLocaleTimeString('az-AZ',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit'}):'VS';
+let score=hasScore(e)?esc(e.intHomeScore)+' : '+esc(e.intAwayScore):esc(time);
+let past=Number.isFinite(t)&&t<Date.now();
+let label=finished(e)?'Oyun bitib':past?'Nəticə yenilənə bilər':'Növbəti oyun';
 return `
 <div class="card">
-<div class="center">
-<small>${esc(e.strLeague||'Futbol')}</small>
-</div>
+<div class="center"><small>${esc(leagueName(e.strLeague))}</small></div>
 <div class="match">
-<div class="club">
-${badge(e.strHomeTeamBadge)}
-${esc(e.strHomeTeam)}
-</div>
+<div class="club">${badge(e.strHomeTeamBadge)}${esc(clubName(e.strHomeTeam))}</div>
 <div class="score">${score}</div>
-<div class="club">
-${badge(e.strAwayTeamBadge)}
-${esc(e.strAwayTeam)}
-</div>
+<div class="club">${badge(e.strAwayTeamBadge)}${esc(clubName(e.strAwayTeam))}</div>
 </div>
 <div class="center">
-<small>📅 ${esc(date)}
-${esc(time)}</small>
+<small>📅 ${esc(dateText(e))}</small>
 <p>🏟️ ${esc(e.strVenue||'Stadion məlum deyil')}</p>
+<div class="tag ${finished(e)?'finished':'upcoming'}">${label}</div>
 </div>
 </div>`;
 }
 
 function eventList(events){
-return events?.length
-?events.map(eventCard).join('')
-:'<div class="card">Mənbədə oyun məlumatı yoxdur.</div>';
+return events.length?events.map(eventCard).join(''):'<div class="card">Hazırda oyun məlumatı yoxdur.</div>';
 }
 
 function show(type){
 page=type;
-
-document.getElementById('qarabag')
-.classList.toggle('active',team==='Qarabağ');
-
-document.getElementById('sabah')
-.classList.toggle('active',team==='Sabah');
+document.getElementById('qarabag').classList.toggle('active',team==='Qarabağ');
+document.getElementById('sabah').classList.toggle('active',team==='Sabah');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.id==='nav-'+type));
 
 let t=data?.teams?.[team]||{};
-let next=t.next||[];
-let last=t.last||[];
+let {next,last}=splitEvents(t);
 let html='';
 
 if(type==='home'){
-html=`
-<h2>📅 Növbəti oyun</h2>
+html=`<h2>📅 Növbəti oyun</h2>
 ${eventList(next.slice(0,1))}
 <h2>⚽ Son oyun</h2>
 ${eventList(last.slice(0,1))}
-<button onclick="show('games')">
-Bütün mövcud oyunlar
-</button>`;
+<button onclick="show('games')">Bütün oyunlar</button>`;
 }
 
 if(type==='games'){
-html=`
-<h2>📅 Növbəti oyunlar</h2>
+html=`<h2>📅 Növbəti oyunlar</h2>
 ${eventList(next)}
 <h2>📊 Keçmiş oyunlar</h2>
 ${eventList(last)}`;
@@ -318,29 +245,16 @@ ${eventList(last)}`;
 if(type==='table'){
 let rows=data?.standings||[];
 html='<h2>🏆 Premyer Liqa</h2>';
-
 if(!rows.length){
-html+=`<div class="card">
-<p>Turnir cədvəli mənbədə mövcud deyil.</p>
-<a href="https://www.pfl.az">Rəsmi cədvəl</a>
-</div>`;
+html+='<div class="card">Cədvəl mövcud deyil. <a href="https://www.pfl.az">Rəsmi cədvəl</a></div>';
 }else{
-html+=`<div class="card" style="overflow:auto">
-<table>
-<tr>
-<th>#</th><th>Klub</th>
-<th>O</th><th>Q</th><th>H</th>
-<th>M</th><th>Xal</th>
-</tr>`;
-
+html+=`<div class="card" style="overflow:auto"><table>
+<tr><th>#</th><th>Klub</th><th>O</th><th>Q</th><th>H</th><th>M</th><th>Xal</th></tr>`;
 rows.forEach(r=>{
-let active=['135702','138341']
-.includes(String(r.idTeam));
-
-html+=`
-<tr class="${active?'highlight':''}">
+let active=['135702','138341'].includes(String(r.idTeam));
+html+=`<tr class="${active?'highlight':''}">
 <td>${esc(r.intRank)}</td>
-<td>${esc(r.strTeam)}</td>
+<td>${esc(clubName(r.strTeam))}</td>
 <td>${esc(r.intPlayed)}</td>
 <td>${esc(r.intWin)}</td>
 <td>${esc(r.intDraw)}</td>
@@ -348,29 +262,26 @@ html+=`
 <td><b>${esc(r.intPoints)}</b></td>
 </tr>`;
 });
-
 html+='</table></div>';
 }
 }
 
 if(type==='news'){
-let site=team==='Qarabağ'
-?'https://qarabagh.com'
-:'https://sabahfc.az';
-
-html=`
-<h2>📰 ${team} xəbərləri</h2>
+let site=team==='Qarabağ'?'https://qarabagh.com':'https://sabahfc.az';
+html=`<h2>📰 ${team} xəbərləri</h2>
 <div class="card">
 <h3>Rəsmi klub xəbərləri</h3>
-<p>Son xəbərləri klubun saytından oxu.</p>
-<a href="${site}" target="_blank"
-rel="noopener">Xəbərləri aç</a>
+<p>Transferlər, müsahibələr və son xəbərlər.</p>
+<a href="${site}" target="_blank" rel="noopener">Xəbərləri oxu →</a>
+</div>
+<div class="card">
+<h3>Azərbaycan futbolu</h3>
+<a href="https://www.pfl.az" target="_blank" rel="noopener">PFL rəsmi saytı →</a>
 </div>`;
 }
 
 document.getElementById('content').innerHTML=html;
 }
-
 show('home');
 load();
 setInterval(load,120000);
