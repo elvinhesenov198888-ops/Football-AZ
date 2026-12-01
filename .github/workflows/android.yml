@@ -1,0 +1,276 @@
+
+name: Football AZ Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Create Android project
+        run: |
+          mkdir -p android/app/src/main/java/az/football/app
+          mkdir -p android/app/src/main/res/drawable
+          mkdir -p android/app/src/main/res/values
+
+          cd android
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+
+          rootProject.name = "FootballAZ"
+          include ':app'
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application' version '8.7.3' apply false
+          }
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'az.football.app'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId "az.football.app"
+                  minSdk 23
+                  targetSdk 34
+                  versionCode 80
+                  versionName "8.0"
+              }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+              <uses-permission android:name="android.permission.INTERNET"/>
+
+              <application
+                  android:label="Football AZ"
+                  android:icon="@drawable/ic_launcher"
+                  android:theme="@style/AppTheme"
+                  android:allowBackup="false"
+                  android:usesCleartextTraffic="false">
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize">
+
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+
+                  </activity>
+
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/values/styles.xml <<'EOF'
+          <resources>
+              <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+                  <item name="android:fontFamily">sans</item>
+                  <item name="android:windowBackground">#080F1B</item>
+                  <item name="android:statusBarColor">#080F1B</item>
+                  <item name="android:navigationBarColor">#080F1B</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:colorAccent">#E9C76B</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+
+              <path
+                  android:fillColor="#080F1B"
+                  android:pathData="M0,0 L108,0 L108,108 L0,108 Z"/>
+
+              <path
+                  android:fillColor="#142238"
+                  android:strokeColor="#E9C76B"
+                  android:strokeWidth="2"
+                  android:pathData="M24,8 L84,8 Q100,8 100,24 L100,84 Q100,100 84,100 L24,100 Q8,100 8,84 L8,24 Q8,8 24,8 Z"/>
+
+              <path
+                  android:fillColor="#E9C76B"
+                  android:pathData="M54,19 A35,35 0,1 1,54,89 A35,35 0,1 1,54,19 Z"/>
+
+              <path
+                  android:fillColor="#142238"
+                  android:pathData="M54,36 L71,48 L65,68 L43,68 L37,48 Z"/>
+
+              <path
+                  android:strokeColor="#142238"
+                  android:strokeWidth="4"
+                  android:pathData="M54,36 L54,19 M71,48 L87,42 M65,68 L76,82 M43,68 L32,82 M37,48 L21,42"/>
+
+          </vector>
+          EOF
+
+          cat > app/src/main/java/az/football/app/MainActivity.java <<'EOF'
+          package az.football.app;
+
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebChromeClient;
+
+          public class MainActivity extends Activity {
+
+              private WebView webView;
+
+              private final String HOME =
+                  "https://elvinhesenov198888-ops.github.io/Football-AZ/";
+
+              @Override
+              public void onCreate(Bundle state) {
+                  super.onCreate(state);
+
+                  webView = new WebView(this);
+                  webView.setBackgroundColor(Color.rgb(8,15,27));
+
+                  setContentView(webView);
+
+                  WebSettings settings = webView.getSettings();
+
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+                  settings.setAllowFileAccess(false);
+                  settings.setAllowContentAccess(false);
+                  settings.setSupportMultipleWindows(false);
+                  settings.setMixedContentMode(
+                      WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                  );
+
+                  webView.setWebChromeClient(new WebChromeClient());
+
+                  webView.setWebViewClient(new WebViewClient() {
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(
+                          WebView view,
+                          WebResourceRequest request
+                      ) {
+                          Uri uri = request.getUrl();
+
+                          String host = uri.getHost();
+                          String scheme = uri.getScheme();
+
+                          if ("https".equals(scheme)
+                              && "elvinhesenov198888-ops.github.io".equals(host)) {
+                              return false;
+                          }
+
+                          if ("https".equals(scheme)
+                              || "http".equals(scheme)) {
+                              try {
+                                  startActivity(
+                                      new Intent(Intent.ACTION_VIEW, uri)
+                                  );
+                              } catch (Exception ignored) {}
+                          }
+
+                          return true;
+                      }
+                  });
+
+                  if (state == null) {
+                      webView.loadUrl(HOME);
+                  } else {
+                      webView.restoreState(state);
+                  }
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle state) {
+                  webView.saveState(state);
+                  super.onSaveInstanceState(state);
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepare APK
+        run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Football-AZ-8.0.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Football-AZ-8.0
+          path: output/Football-AZ-8.0.apk
+          retention-days: 30
