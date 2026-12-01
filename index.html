@@ -5,8 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f1b">
-<title>Football AZ Premium</title>
-
+<title>Football AZ 7.0</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -16,7 +15,7 @@
 body{
 margin:0;
 background:radial-gradient(ellipse at top right,#20334d,transparent 45%),#080f1b;
-color:#fff;
+color:white;
 font-family:system-ui,Arial,sans-serif;
 min-height:100vh;
 padding-bottom:110px;
@@ -36,7 +35,7 @@ font-weight:900;
 }
 .premium{
 font-size:10px;
-letter-spacing:7px;
+letter-spacing:5px;
 color:var(--gold);
 margin:8px 0 15px;
 }
@@ -48,6 +47,8 @@ color:var(--muted);
 display:flex;
 gap:12px;
 padding:20px 16px;
+max-width:800px;
+margin:auto;
 }
 button{
 font-family:inherit;
@@ -119,6 +120,7 @@ text-align:center;
 }
 .side{
 flex:1;
+min-width:0;
 font-size:12px;
 font-weight:700;
 }
@@ -286,7 +288,29 @@ margin-bottom:15px;
 display:block;
 text-decoration:none;
 color:white;
-border-left:3px solid var(--gold);
+padding:0;
+overflow:hidden;
+}
+.news-body{
+padding:18px;
+}
+.news-cover{
+height:190px;
+background:radial-gradient(ellipse at center,#344965,#101b2b);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:60px;
+}
+.news-cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.news-cover.logo img{
+width:100px;
+height:100px;
+object-fit:contain;
 }
 .news-title{
 font-size:17px;
@@ -355,6 +379,49 @@ color:#52e69a;
 font-size:26px;
 font-weight:900;
 }
+.countdown{
+background:linear-gradient(145deg,#302b20,#142238);
+border:1px solid #d4af3766;
+border-radius:24px;
+padding:20px 12px;
+margin-bottom:16px;
+text-align:center;
+}
+.count-title{
+color:var(--gold);
+font-size:11px;
+letter-spacing:2px;
+font-weight:800;
+margin-bottom:16px;
+}
+.count-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+}
+.count-box{
+background:#080f1b;
+border:1px solid #d4af3733;
+border-radius:14px;
+padding:14px 3px;
+}
+.count-value{
+font-size:27px;
+font-weight:900;
+font-variant-numeric:tabular-nums;
+color:var(--gold);
+}
+.count-label{
+font-size:9px;
+color:var(--muted);
+margin-top:5px;
+}
+.matchday{
+color:#52e69a;
+font-size:13px;
+font-weight:800;
+margin-bottom:12px;
+}
 a{color:var(--gold)}
 .loading{
 text-align:center;
@@ -373,13 +440,12 @@ to{opacity:1;transform:translateY(0)}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>⚽ FOOTBALL AZ</h1>
-<div class="premium">PREMIUM EDITION</div>
-<div class="subtitle">Azərbaycan futbolunun nəbzi • 6.0</div>
+<div class="premium">MATCH CENTER</div>
+<div class="subtitle">Azərbaycan futbolunun nəbzi • 7.0</div>
 <div class="subtitle" id="updated">Yüklənir...</div>
 </header>
 
@@ -388,7 +454,6 @@ to{opacity:1;transform:translateY(0)}
 <span id="logo-q">⚽</span>
 QARABAĞ FK
 </button>
-
 <button id="sabah" onclick="selectTeam('Sabah')">
 <span id="logo-s">⚽</span>
 SABAH FK
@@ -474,10 +539,10 @@ document.getElementById("updated").textContent=
 "Yenilənib: "+formatDate(data.updated);
 
 document.getElementById("logo-q").innerHTML=
-image(clubLogo("Qarabağ"))||"⚽ ";
+image(clubLogo("Qarabağ"))||"⚽";
 
 document.getElementById("logo-s").innerHTML=
-image(clubLogo("Sabah"))||"⚽ ";
+image(clubLogo("Sabah"))||"⚽";
 
 if(page==="squad"&&document.getElementById("player-list")){
 renderPlayers();
@@ -542,9 +607,65 @@ if(e.idEvent)unique.set(e.idEvent,e);
 });
 let events=[...unique.values()];
 return{
-next:events.filter(e=>!finished(e)&&eventTime(e)>=Date.now()).sort((a,b)=>eventTime(a)-eventTime(b)),
+next:events.filter(e=>
+!finished(e)&&
+!["PST","CANC","POSTPONED","CANCELLED","ABD"].includes(String(e.strStatus||"").toUpperCase())&&
+eventTime(e)>=Date.now()
+).sort((a,b)=>eventTime(a)-eventTime(b)),
 last:events.filter(finished).sort((a,b)=>eventTime(b)-eventTime(a))
 };
+}
+
+function countdownCard(e){
+if(!e)return "";
+
+let target=eventTime(e);
+if(!Number.isFinite(target))return "";
+if(!e.strTimestamp&&!e.strTime)return "";
+
+return `
+<div class="countdown" id="countdown" data-target="${target}">
+<div class="matchday" id="matchday"></div>
+<div class="count-title">NÖVBƏTİ OYUNA QALAN VAXT</div>
+<div class="count-grid">
+${["GÜN","SAAT","DƏQİQƏ","SANİYƏ"].map((label,i)=>`
+<div class="count-box">
+<div class="count-value" id="count-${i}">00</div>
+<div class="count-label">${label}</div>
+</div>`).join("")}
+</div>
+</div>`;
+}
+
+function updateCountdown(){
+let box=document.getElementById("countdown");
+if(!box)return;
+
+let target=Number(box.dataset.target);
+let diff=Math.max(0,target-Date.now());
+let seconds=Math.floor(diff/1000);
+
+let values=[
+Math.floor(seconds/86400),
+Math.floor(seconds/3600)%24,
+Math.floor(seconds/60)%60,
+seconds%60
+];
+
+values.forEach((v,i)=>{
+let el=document.getElementById("count-"+i);
+if(el)el.textContent=String(v).padStart(2,"0");
+});
+
+let today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baku"});
+let matchDate=new Date(target).toLocaleDateString("en-CA",{timeZone:"Asia/Baku"});
+let status=document.getElementById("matchday");
+
+if(status){
+status.textContent=diff===0?
+"Planlaşdırılmış oyun vaxtı çatdı":
+today===matchDate?"🔥 BU GÜN OYUN GÜNÜDÜR":"";
+}
 }
 
 function matchCard(e){
@@ -605,12 +726,32 @@ return `
 function newsCard(n){
 let url=safeUrl(n.url);
 if(!url)return "";
+
+let picture=safeUrl(n.image);
+let kind=n.image_type;
+
+if(!picture){
+if(n.source==="Qarabağ FK"){
+picture=safeUrl(clubLogo("Qarabağ"));
+}else if(n.source==="Sabah FK"){
+picture=safeUrl(clubLogo("Sabah"));
+}
+kind="logo";
+}
+
 return `
 <a class="card news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+
+<div class="news-cover ${kind==="logo"?"logo":""}">
+${picture?`<img src="${esc(picture)}" loading="lazy" alt="${kind==="logo"?"Klub loqosu":"Xəbər şəkli"}" onerror="this.parentElement.textContent='⚽'">`:"⚽"}
+</div>
+
+<div class="news-body">
 <span class="source">${esc(n.source)}</span>
 <div class="news-title">${esc(n.title)}</div>
 <div class="news-date">📅 ${esc(formatDate(n.date))}</div>
 <div class="read">Ətraflı oxu →</div>
+</div>
 </a>`;
 }
 
@@ -672,8 +813,12 @@ renderPlayers();
 function renderPlayers(){
 let target=document.getElementById("player-list");
 if(!target)return;
+
 let players=data?.teams?.[team]?.players||[];
-let filtered=players.filter(p=>String(p.strPlayer||"").toLowerCase().includes(playerSearch.toLowerCase()));
+
+let filtered=players.filter(p=>
+String(p.strPlayer||"").toLowerCase().includes(playerSearch.toLowerCase())
+);
 
 if(squadFilter!=="Hamısı"){
 filtered=filtered.filter(p=>position(p)===squadFilter);
@@ -686,6 +831,7 @@ if(list.length){
 html+=`<h3>${g} (${list.length})</h3><div class="player-grid">${list.map(playerCard).join("")}</div>`;
 }
 });
+
 target.innerHTML=html||'<div class="card">Futbolçu tapılmadı.</div>';
 }
 
@@ -709,12 +855,15 @@ html=`
 if(liveError){
 html+='<div class="card">Canlı məlumatı yeniləmək mümkün olmadı.</div>';
 }
+
 if(liveData){
 html+=matches.length?matches.map(liveCard).join(""):'<div class="card club"><h2>⚽</h2>Son yoxlamada canlı oyun tapılmadı.</div>';
 }else if(!liveError){
 html+='<div class="card">Yüklənir...</div>';
 }
+
 html+='<div class="card meta">Mənbə: API-Football<br>Planlaşdırılmış yenilənmə: 15 dəqiqə</div>';
+
 content.innerHTML=html;
 return;
 }
@@ -738,6 +887,7 @@ ${image(clubLogo(team))}
 </div>`;
 
 let matches=liveData?.matches||[];
+
 if(matches.length){
 html+="<h2>🔴 Canlı oyunlar</h2>"+matches.map(liveCard).join("");
 }
@@ -745,19 +895,25 @@ html+="<h2>🔴 Canlı oyunlar</h2>"+matches.map(liveCard).join("");
 html+=`
 <h2>📅 Növbəti qarşılaşma</h2>
 ${eventList(next.slice(0,1))}
+${countdownCard(next[0])}
+
 <div class="quick">
 <button onclick="show('live')"><span>🔴</span>Canlı</button>
 <button onclick="show('table')"><span>🏆</span>Cədvəl</button>
 <button onclick="show('squad')"><span>👥</span>Heyət</button>
 </div>
+
 <h2>⚽ Son nəticə</h2>
 ${eventList(last.slice(0,1))}
+
 <h2>📰 Son xəbərlər</h2>
 ${(data.news||[]).filter(n=>n.source===team+" FK").slice(0,3).map(newsCard).join("")||'<div class="card">Xəbər mövcud deyil.</div>'}`;
 }
 
 if(type==="games"){
-html="<h2>📅 Növbəti oyunlar</h2>"+eventList(next);
+html="<h2>📅 Növbəti oyunlar</h2>";
+html+=countdownCard(next[0]);
+html+=eventList(next);
 html+="<h2>⚽ Keçmiş oyunlar</h2>"+eventList(last);
 }
 
@@ -811,6 +967,7 @@ html='<h2>📰 Futbol xəbərləri</h2><div class="filters">';
 ["Hamısı","Qarabağ FK","Sabah FK","PFL","Azərbaycan futbolu"].forEach(f=>{
 html+=`<button class="${newsFilter===f?"active":""}" onclick="setNewsFilter('${f}')">${f}</button>`;
 });
+
 html+="</div>";
 
 let news=(data.news||[]).slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
@@ -832,12 +989,15 @@ html+=`
 }
 
 content.innerHTML=html;
+updateCountdown();
 }
 
 load();
 loadLive();
+
 setInterval(load,300000);
 setInterval(loadLive,60000);
+setInterval(updateCountdown,1000);
 </script>
 
 </body>
