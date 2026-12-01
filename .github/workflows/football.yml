@@ -50,7 +50,7 @@ jobs:
                       time.sleep(3)
                       req = urllib.request.Request(
                           url,
-                          headers={"User-Agent": "FootballAZ/5.0"}
+                          headers={"User-Agent": "FootballAZ/7.0"}
                       )
 
                       with urllib.request.urlopen(req, timeout=30) as r:
@@ -66,8 +66,10 @@ jobs:
 
                   except Exception as e:
                       print(endpoint, attempt + 1, str(e))
+
                       if attempt == 2:
                           raise
+
                       time.sleep(15)
 
           teams = {
@@ -76,22 +78,23 @@ jobs:
           }
 
           data = {
+              "version": "7.0",
               "updated": datetime.now(timezone.utc).isoformat(),
               "teams": {},
               "standings": [],
               "news": []
           }
 
-          # Standings
           try:
               result = api("lookuptable", l=LEAGUE, s=SEASON)
               data["standings"] = result.get("table") or []
               print("Standings:", len(data["standings"]))
+
           except Exception as e:
               print("Standings error:", str(e))
 
-          # Team information and squad
           for name, team_id in teams.items():
+
               data["teams"][name] = {
                   "next": [],
                   "last": [],
@@ -99,37 +102,56 @@ jobs:
                   "players": []
               }
 
-              for field, endpoint, key in [
+              endpoints = [
                   ("next", "eventsnext", "events"),
                   ("last", "eventslast", "results"),
                   ("info", "lookupteam", "teams"),
                   ("players", "lookup_all_players", "player")
-              ]:
+              ]
+
+              for field, endpoint, key in endpoints:
+
                   try:
                       result = api(endpoint, id=team_id)
+
                       data["teams"][name][field] = result.get(key) or []
-                      print(name, field, len(data["teams"][name][field]))
+
+                      print(
+                          name,
+                          field,
+                          len(data["teams"][name][field])
+                      )
+
                   except Exception as e:
                       print(name, field, str(e))
 
           def add_events(events):
+
               for e in events:
+
                   for name, team_id in teams.items():
+
                       if team_id in (
                           str(e.get("idHomeTeam")),
                           str(e.get("idAwayTeam"))
                       ):
+
                           data["teams"][name]["next"].append(e)
 
-          # Season games
           try:
-              result = api("eventsseason", id=LEAGUE, s=SEASON)
+              result = api(
+                  "eventsseason",
+                  id=LEAGUE,
+                  s=SEASON
+              )
+
               add_events(result.get("events") or [])
+
           except Exception as e:
               print("Season error:", str(e))
 
-          # All rounds
           for rnd in range(1, 34):
+
               try:
                   result = api(
                       "eventsround",
@@ -137,18 +159,24 @@ jobs:
                       r=str(rnd),
                       s=SEASON
                   )
+
                   events = result.get("events") or []
+
                   add_events(events)
+
                   print("Round", rnd, len(events))
+
               except Exception as e:
                   print("Round", rnd, str(e))
 
-          # Remove duplicates
           for name in teams:
+
               for field in ["next", "last"]:
+
                   unique = {}
 
                   for e in data["teams"][name][field]:
+
                       event_id = e.get("idEvent")
 
                       if event_id:
@@ -156,16 +184,72 @@ jobs:
 
                   data["teams"][name][field] = list(unique.values())
 
-          # Retry standings
           if not data["standings"]:
+
               time.sleep(60)
+
               try:
-                  result = api("lookuptable", l=LEAGUE, s=SEASON)
+                  result = api(
+                      "lookuptable",
+                      l=LEAGUE,
+                      s=SEASON
+                  )
+
                   data["standings"] = result.get("table") or []
+
               except Exception as e:
                   print("Standings retry:", str(e))
 
-          # Football news
+          def valid_image(url):
+
+              if not url:
+                  return ""
+
+              parsed = urllib.parse.urlparse(url)
+
+              if parsed.scheme in ("http", "https") and parsed.netloc:
+                  return url
+
+              return ""
+
+          def club_badge(name):
+
+              info = data["teams"].get(name, {}).get("info", [])
+
+              if info:
+                  return valid_image(
+                      info[0].get("strBadge")
+                      or info[0].get("strTeamBadge")
+                  )
+
+              return ""
+
+          def rss_image(item):
+
+              media = "{http://search.yahoo.com/mrss/}"
+
+              for tag in [
+                  media + "thumbnail",
+                  media + "content",
+                  "enclosure"
+              ]:
+
+                  for element in item.findall(".//" + tag):
+
+                      url = valid_image(element.get("url"))
+
+                      kind = element.get("type", "")
+                      medium = element.get("medium", "")
+
+                      if url and (
+                          tag.endswith("thumbnail")
+                          or kind.startswith("image/")
+                          or medium == "image"
+                      ):
+                          return url
+
+              return ""
+
           sources = {
               "Qarabağ FK": "site:qarabagh.com",
               "Sabah FK": "site:sabahfc.az",
@@ -176,8 +260,10 @@ jobs:
           seen = set()
 
           for source, query in sources.items():
+
               try:
                   url = "https://news.google.com/rss/search?"
+
                   url += urllib.parse.urlencode({
                       "q": query + " when:14d",
                       "hl": "az",
@@ -194,6 +280,7 @@ jobs:
                       root = ET.fromstring(r.read())
 
                   for item in root.findall(".//item")[:15]:
+
                       title = item.findtext("title", "")
                       link = item.findtext("link", "")
                       date = item.findtext("pubDate", "")
@@ -205,15 +292,32 @@ jobs:
 
                       try:
                           timestamp = parsedate_to_datetime(date).timestamp()
+
                       except Exception:
                           timestamp = 0
+
+                      picture = rss_image(item)
+                      image_type = "news" if picture else "none"
+
+                      if not picture:
+
+                          if source == "Qarabağ FK":
+                              picture = club_badge("Qarabağ")
+
+                          elif source == "Sabah FK":
+                              picture = club_badge("Sabah")
+
+                          if picture:
+                              image_type = "logo"
 
                       data["news"].append({
                           "title": title,
                           "url": link,
                           "date": date,
                           "source": source,
-                          "timestamp": timestamp
+                          "timestamp": timestamp,
+                          "image": picture,
+                          "image_type": image_type
                       })
 
                   print("News loaded:", source)
@@ -227,15 +331,25 @@ jobs:
           )
 
           print("Total news:", len(data["news"]))
+
+          print(
+              "News photos:",
+              sum(n["image_type"] == "news" for n in data["news"])
+          )
+
           print("Final standings:", len(data["standings"]))
 
           for name in teams:
-              print(name, "Players:", len(data["teams"][name]["players"]))
+              print(
+                  name,
+                  "Players:",
+                  len(data["teams"][name]["players"])
+              )
 
           with open("football.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False)
 
-          print("Football AZ 5.0 data saved")
+          print("Football AZ 7.0 data saved")
           PY
 
       - name: Prepare website
