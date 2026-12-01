@@ -50,8 +50,9 @@ jobs:
                       time.sleep(3)
                       req = urllib.request.Request(
                           url,
-                          headers={"User-Agent": "FootballAZ/3.0"}
+                          headers={"User-Agent": "FootballAZ/5.0"}
                       )
+
                       with urllib.request.urlopen(req, timeout=30) as r:
                           result = json.load(r)
 
@@ -89,18 +90,20 @@ jobs:
           except Exception as e:
               print("Standings error:", str(e))
 
-          # Teams
+          # Team information and squad
           for name, team_id in teams.items():
               data["teams"][name] = {
                   "next": [],
                   "last": [],
-                  "info": []
+                  "info": [],
+                  "players": []
               }
 
               for field, endpoint, key in [
                   ("next", "eventsnext", "events"),
                   ("last", "eventslast", "results"),
-                  ("info", "lookupteam", "teams")
+                  ("info", "lookupteam", "teams"),
+                  ("players", "lookup_all_players", "player")
               ]:
                   try:
                       result = api(endpoint, id=team_id)
@@ -144,10 +147,13 @@ jobs:
           for name in teams:
               for field in ["next", "last"]:
                   unique = {}
+
                   for e in data["teams"][name][field]:
                       event_id = e.get("idEvent")
+
                       if event_id:
                           unique[event_id] = e
+
                   data["teams"][name][field] = list(unique.values())
 
           # Retry standings
@@ -158,8 +164,6 @@ jobs:
                   data["standings"] = result.get("table") or []
               except Exception as e:
                   print("Standings retry:", str(e))
-
-          print("Final standings:", len(data["standings"]))
 
           # Football news
           sources = {
@@ -223,11 +227,15 @@ jobs:
           )
 
           print("Total news:", len(data["news"]))
+          print("Final standings:", len(data["standings"]))
+
+          for name in teams:
+              print(name, "Players:", len(data["teams"][name]["players"]))
 
           with open("football.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False)
 
-          print("Football AZ data saved")
+          print("Football AZ 5.0 data saved")
           PY
 
       - name: Prepare website
