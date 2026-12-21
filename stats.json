@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-20T04:31:13.508654+00:00",
+  "updated": "2026-12-21T04:53:14.699406+00:00",
   "source": "GioScore",
   "season": 2026,
   "teams": {
     "Qarabağ": {
-      "updated": "2026-12-20T04:31:13.508654+00:00",
+      "updated": "2026-12-21T04:53:14.699406+00:00",
       "url": "https://gioscore.com/football/team/qarabag/5317",
       "count": 25,
       "players": [
@@ -18,7 +18,7 @@
           "minutes": 962,
           "goals": 5,
           "assists": 2,
-          "rating": 6.77,
+          "rating": 6.75,
           "yellow": null,
           "red": null
         },
@@ -32,7 +32,7 @@
           "minutes": 899,
           "goals": 5,
           "assists": 1,
-          "rating": 6.81,
+          "rating": 6.84,
           "yellow": null,
           "red": null
         },
@@ -46,7 +46,7 @@
           "minutes": 772,
           "goals": 3,
           "assists": 1,
-          "rating": 6.82,
+          "rating": 6.84,
           "yellow": null,
           "red": null
         },
@@ -60,7 +60,7 @@
           "minutes": 949,
           "goals": 2,
           "assists": 0,
-          "rating": 6.75,
+          "rating": 6.85,
           "yellow": null,
           "red": null
         },
@@ -74,7 +74,7 @@
           "minutes": 504,
           "goals": 2,
           "assists": 0,
-          "rating": 6.86,
+          "rating": 6.87,
           "yellow": null,
           "red": null
         },
@@ -88,7 +88,7 @@
           "minutes": 456,
           "goals": 2,
           "assists": 0,
-          "rating": 6.64,
+          "rating": 6.65,
           "yellow": null,
           "red": null
         },
@@ -130,7 +130,7 @@
           "minutes": 810,
           "goals": 0,
           "assists": 0,
-          "rating": 6.51,
+          "rating": 6.55,
           "yellow": null,
           "red": null
         },
@@ -158,7 +158,7 @@
           "minutes": 1315,
           "goals": 0,
           "assists": 0,
-          "rating": 6.6,
+          "rating": 6.62,
           "yellow": null,
           "red": null
         },
@@ -172,7 +172,7 @@
           "minutes": 1260,
           "goals": 0,
           "assists": 1,
-          "rating": 6.65,
+          "rating": 6.71,
           "yellow": null,
           "red": null
         },
@@ -186,7 +186,7 @@
           "minutes": 1077,
           "goals": 0,
           "assists": 0,
-          "rating": 6.61,
+          "rating": 6.62,
           "yellow": null,
           "red": null
         },
@@ -214,7 +214,7 @@
           "minutes": 458,
           "goals": 0,
           "assists": 0,
-          "rating": 6.63,
+          "rating": 6.73,
           "yellow": null,
           "red": null
         },
@@ -242,7 +242,7 @@
           "minutes": 17,
           "goals": 0,
           "assists": 0,
-          "rating": 6.56,
+          "rating": 6.63,
           "yellow": null,
           "red": null
         },
@@ -284,7 +284,7 @@
           "minutes": 799,
           "goals": 0,
           "assists": 1,
-          "rating": 6.76,
+          "rating": 6.84,
           "yellow": null,
           "red": null
         },
@@ -298,7 +298,7 @@
           "minutes": 729,
           "goals": 0,
           "assists": 0,
-          "rating": 6.67,
+          "rating": 6.73,
           "yellow": null,
           "red": null
         },
@@ -312,7 +312,7 @@
           "minutes": null,
           "goals": 0,
           "assists": 1,
-          "rating": 6.68,
+          "rating": 6.64,
           "yellow": null,
           "red": null
         },
@@ -361,7 +361,7 @@
       ]
     },
     "Sabah": {
-      "updated": "2026-12-20T04:31:13.508654+00:00",
+      "updated": "2026-12-21T04:53:14.699406+00:00",
       "url": "https://gioscore.com/football/team/sabah/138649",
       "count": 27,
       "players": [
@@ -373,9 +373,9 @@
           "position": "Hücumçu",
           "appearances": 14,
           "minutes": null,
-          "goals": 10,
+          "goals": 9,
           "assists": 0,
-          "rating": 6.91,
+          "rating": 6.95,
           "yellow": null,
           "red": null
         },
@@ -422,7 +422,7 @@
           "red": null
         },
         {
-          "name": "Du Queiroz",
+          "name": "Du Queiroz Injured",
           "number": 37,
           "age": 26,
           "nationality": "Brazil",
@@ -431,7 +431,7 @@
           "minutes": 719,
           "goals": 2,
           "assists": 4,
-          "rating": 6.69,
+          "rating": 6.8,
           "yellow": null,
           "red": null
         },
@@ -445,7 +445,7 @@
           "minutes": 656,
           "goals": 2,
           "assists": 0,
-          "rating": 6.66,
+          "rating": 6.68,
           "yellow": null,
           "red": null
         },
@@ -459,7 +459,7 @@
           "minutes": 691,
           "goals": 2,
           "assists": 3,
-          "rating": 6.71,
+          "rating": 6.79,
           "yellow": null,
           "red": null
         },
@@ -473,7 +473,7 @@
           "minutes": 631,
           "goals": 2,
           "assists": 0,
-          "rating": 6.7,
+          "rating": 6.69,
           "yellow": null,
           "red": null
         },
@@ -487,7 +487,7 @@
           "minutes": null,
           "goals": 1,
           "assists": 1,
-          "rating": 6.85,
+          "rating": 6.91,
           "yellow": null,
           "red": null
         },
@@ -501,7 +501,7 @@
           "minutes": 926,
           "goals": 1,
           "assists": 0,
-          "rating": 6.76,
+          "rating": 6.77,
           "yellow": null,
           "red": null
         },
@@ -515,7 +515,7 @@
           "minutes": 686,
           "goals": 1,
           "assists": 2,
-          "rating": 6.8,
+          "rating": 6.82,
           "yellow": null,
           "red": null
         },
@@ -557,7 +557,7 @@
           "minutes": 53,
           "goals": 1,
           "assists": 0,
-          "rating": 6.92,
+          "rating": 6.98,
           "yellow": null,
           "red": null
         },
@@ -571,7 +571,7 @@
           "minutes": 990,
           "goals": 0,
           "assists": 0,
-          "rating": 6.57,
+          "rating": 6.59,
           "yellow": null,
           "red": null
         },
@@ -613,7 +613,7 @@
           "minutes": 1044,
           "goals": 0,
           "assists": 0,
-          "rating": 6.65,
+          "rating": 6.67,
           "yellow": null,
           "red": null
         },
@@ -627,7 +627,7 @@
           "minutes": 765,
           "goals": 0,
           "assists": 1,
-          "rating": 6.54,
+          "rating": 6.57,
           "yellow": null,
           "red": null
         },
@@ -641,7 +641,7 @@
           "minutes": 697,
           "goals": 0,
           "assists": 0,
-          "rating": 6.86,
+          "rating": 6.91,
           "yellow": null,
           "red": null
         },
@@ -669,7 +669,7 @@
           "minutes": 553,
           "goals": 0,
           "assists": 1,
-          "rating": 6.66,
+          "rating": 6.64,
           "yellow": null,
           "red": null
         },
@@ -739,7 +739,7 @@
           "minutes": 250,
           "goals": 0,
           "assists": 1,
-          "rating": 6.53,
+          "rating": 6.57,
           "yellow": null,
           "red": null
         }
