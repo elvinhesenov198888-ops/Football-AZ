@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T04:47:53.378646+00:00",
+  "updated": "2026-12-26T04:39:31.550425+00:00",
   "source": "GioScore",
   "season": 2026,
   "teams": {
     "Qarabağ": {
-      "updated": "2026-12-25T04:47:53.378646+00:00",
+      "updated": "2026-12-26T04:39:31.550425+00:00",
       "url": "https://gioscore.com/football/team/qarabag/5317",
       "count": 26,
       "players": [
@@ -18,7 +18,7 @@
           "minutes": 1052,
           "goals": 6,
           "assists": 2,
-          "rating": 6.83,
+          "rating": 6.84,
           "yellow": null,
           "red": null
         },
@@ -46,7 +46,7 @@
           "minutes": 817,
           "goals": 3,
           "assists": 2,
-          "rating": 6.88,
+          "rating": 6.89,
           "yellow": null,
           "red": null
         },
@@ -186,7 +186,7 @@
           "minutes": 1167,
           "goals": 0,
           "assists": 1,
-          "rating": 6.64,
+          "rating": 6.63,
           "yellow": null,
           "red": null
         },
@@ -242,7 +242,7 @@
           "minutes": 43,
           "goals": 0,
           "assists": 0,
-          "rating": 6.7,
+          "rating": 6.68,
           "yellow": null,
           "red": null
         },
@@ -375,7 +375,7 @@
       ]
     },
     "Sabah": {
-      "updated": "2026-12-25T04:47:53.378646+00:00",
+      "updated": "2026-12-26T04:39:31.550425+00:00",
       "url": "https://gioscore.com/football/team/sabah/138649",
       "count": 30,
       "players": [
@@ -389,7 +389,7 @@
           "minutes": null,
           "goals": 11,
           "assists": 0,
-          "rating": 6.96,
+          "rating": 7.02,
           "yellow": null,
           "red": null
         },
@@ -403,7 +403,7 @@
           "minutes": null,
           "goals": 5,
           "assists": 2,
-          "rating": 7.05,
+          "rating": 7.11,
           "yellow": null,
           "red": null
         },
@@ -417,7 +417,7 @@
           "minutes": 513,
           "goals": 4,
           "assists": 0,
-          "rating": 6.69,
+          "rating": 6.73,
           "yellow": null,
           "red": null
         },
@@ -431,7 +431,7 @@
           "minutes": null,
           "goals": 3,
           "assists": 4,
-          "rating": 6.82,
+          "rating": 6.85,
           "yellow": null,
           "red": null
         },
@@ -445,7 +445,7 @@
           "minutes": 781,
           "goals": 3,
           "assists": 4,
-          "rating": 6.81,
+          "rating": 6.88,
           "yellow": null,
           "red": null
         },
@@ -459,7 +459,7 @@
           "minutes": 719,
           "goals": 2,
           "assists": 4,
-          "rating": 6.8,
+          "rating": 6.79,
           "yellow": null,
           "red": null
         },
@@ -501,7 +501,7 @@
           "minutes": null,
           "goals": 1,
           "assists": 1,
-          "rating": 6.9,
+          "rating": 6.94,
           "yellow": null,
           "red": null
         },
@@ -515,7 +515,7 @@
           "minutes": 1007,
           "goals": 1,
           "assists": 1,
-          "rating": 6.76,
+          "rating": 6.78,
           "yellow": null,
           "red": null
         },
@@ -529,7 +529,7 @@
           "minutes": 757,
           "goals": 1,
           "assists": 2,
-          "rating": 6.79,
+          "rating": 6.85,
           "yellow": null,
           "red": null
         },
@@ -571,7 +571,7 @@
           "minutes": 53,
           "goals": 1,
           "assists": 0,
-          "rating": 6.98,
+          "rating": 6.97,
           "yellow": null,
           "red": null
         },
@@ -585,7 +585,7 @@
           "minutes": 1080,
           "goals": 0,
           "assists": 0,
-          "rating": 6.59,
+          "rating": 6.64,
           "yellow": null,
           "red": null
         },
@@ -627,7 +627,7 @@
           "minutes": 1134,
           "goals": 0,
           "assists": 0,
-          "rating": 6.65,
+          "rating": 6.69,
           "yellow": null,
           "red": null
         },
@@ -641,7 +641,7 @@
           "minutes": 810,
           "goals": 0,
           "assists": 1,
-          "rating": 6.56,
+          "rating": 6.62,
           "yellow": null,
           "red": null
         },
@@ -651,11 +651,11 @@
           "age": 30,
           "nationality": "Guadeloupe",
           "position": "Müdafiəçi",
-          "appearances": 10,
-          "minutes": 787,
+          "appearances": 9,
+          "minutes": 697,
           "goals": 0,
           "assists": 0,
-          "rating": 6.87,
+          "rating": 6.91,
           "yellow": null,
           "red": null
         },
@@ -683,7 +683,7 @@
           "minutes": 598,
           "goals": 0,
           "assists": 1,
-          "rating": 6.62,
+          "rating": 6.65,
           "yellow": null,
           "red": null
         },
@@ -693,11 +693,11 @@
           "age": 26,
           "nationality": "Brazil",
           "position": "Müdafiəçi",
-          "appearances": 7,
-          "minutes": 444,
+          "appearances": 8,
+          "minutes": 534,
           "goals": 0,
           "assists": 0,
-          "rating": 6.45,
+          "rating": 6.51,
           "yellow": null,
           "red": null
         },
@@ -711,7 +711,7 @@
           "minutes": null,
           "goals": 0,
           "assists": null,
-          "rating": 6.5,
+          "rating": 6.59,
           "yellow": null,
           "red": null
         },
@@ -795,7 +795,7 @@
           "minutes": 19,
           "goals": 0,
           "assists": 0,
-          "rating": 6.5,
+          "rating": 6.56,
           "yellow": null,
           "red": null
         }
